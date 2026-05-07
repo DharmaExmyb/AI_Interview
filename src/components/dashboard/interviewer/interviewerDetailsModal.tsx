@@ -1,5 +1,4 @@
-import { CardTitle } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
+import { ModalBody, ModalHeader, ModalPill } from "@/components/dashboard/Modal";
 import type { Interviewer } from "@/types/interviewer";
 import Image from "next/image";
 import ReactAudioPlayer from "react-audio-player";
@@ -8,70 +7,138 @@ interface Props {
   interviewer: Interviewer | undefined;
 }
 
+type SignalKey = "empathy" | "rapport" | "exploration" | "speed";
+
+const SIGNALS: { key: SignalKey; label: string; description: string }[] = [
+  { key: "empathy", label: "Empathy", description: "Warmth in tone" },
+  { key: "rapport", label: "Rapport", description: "Conversational flow" },
+  { key: "exploration", label: "Exploration", description: "Probe depth" },
+  { key: "speed", label: "Speed", description: "Pacing" },
+];
+
+function SignalBar({
+  value,
+  label,
+  description,
+}: { value: number; label: string; description: string }) {
+  const pct = Math.max(0, Math.min(100, value * 100));
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-col">
+          <span className="text-xs font-medium text-foreground">{label}</span>
+          <span className="text-[10px] text-muted-foreground">{description}</span>
+        </div>
+        <span className="font-mono text-xs text-foreground tabular-nums">
+          {value.toFixed(1)}
+          <span className="text-muted-foreground">/1.0</span>
+        </span>
+      </div>
+      <div className="relative h-1 w-full bg-surface-elevated rounded-full overflow-hidden">
+        <div
+          className="absolute inset-y-0 left-0 bg-primary rounded-full transition-[width] duration-medium ease-out-expo"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function InterviewerDetailsModal({ interviewer }: Props) {
   if (!interviewer) {
     return null;
   }
 
+  const signals = {
+    empathy: (interviewer?.empathy || 10) / 10,
+    rapport: (interviewer?.rapport || 10) / 10,
+    exploration: (interviewer?.exploration || 10) / 10,
+    speed: (interviewer?.speed || 10) / 10,
+  };
+
   return (
-    <div className="text-center w-[40rem]">
-      <CardTitle className="text-3xl text mt-0 p-0 font-semibold ">{interviewer.name}</CardTitle>
-      <div className="mt-1 p-2 flex flex-col justify-center items-center">
-        <div className="flex flex-row justify-center space-x-10 items-center">
-          <div className="flex items-center justify-center border-2 overflow-hidden border-border rounded-xl h-48 w-44">
-            <Image
-              src={interviewer.image}
-              alt="Picture of the interviewer"
-              width={180}
-              height={30}
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-sm leading-relaxed  mt-0 whitespace-normal w-[25rem] text-justify">
-              {interviewer?.description}
-            </p>
+    <div className="w-[40rem]">
+      <ModalHeader
+        eyebrow="AI Interviewer"
+        title={interviewer.name}
+        subtitle={interviewer.description}
+        pill={{ tone: "success", label: "Ready", pulse: true }}
+      />
+      <ModalBody>
+        <div className="flex flex-row gap-6">
+          <div className="shrink-0">
+            <div className="relative w-44 h-52 rounded-xl overflow-hidden bg-surface-sunken border border-border-subtle">
+              <Image
+                src={interviewer.image}
+                alt={`Avatar of ${interviewer.name}`}
+                fill
+                sizes="176px"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-canvas/80 to-transparent">
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="font-mono text-foreground tabular-nums">
+                    #{String(interviewer.id).padStart(3, "0")}
+                  </span>
+                  <span className="font-medium uppercase tracking-wider text-muted-foreground">
+                    Avatar
+                  </span>
+                </div>
+              </div>
+            </div>
             {interviewer?.audio && (
-              <ReactAudioPlayer src={`/audio/${interviewer.audio}`} controls />
+              <div className="mt-3">
+                <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground mb-1.5">
+                  Voice sample
+                </div>
+                <ReactAudioPlayer src={`/audio/${interviewer.audio}`} controls />
+              </div>
             )}
           </div>
-        </div>
-        <h3 className="text-mg m-0 p-0 mt-5 ml-0 font-medium">Interviewer Settings:</h3>
-        <div className="flex flex-row space-x-14 justify-center items-start">
-          <div className=" mt-2 flex flex-col justify-start items-start">
-            <div className="flex flex-row justify-between items-center mb-2">
-              <h4 className="w-20 text-left">Empathy</h4>
-              <div className="w-40 space-x-3 ml-3 flex justify-between items-center">
-                <Slider value={[(interviewer?.empathy || 10) / 10]} max={1} step={0.1} />
-                <span className="w-8 text-left">{(interviewer?.empathy || 10) / 10}</span>
-              </div>
+
+          <div className="flex-1 flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Signal weights
+              </span>
+              <ModalPill tone="primary">Tunable</ModalPill>
             </div>
-            <div className="flex flex-row justify-between items-center ">
-              <h4 className="w-20 text-left">Rapport</h4>
-              <div className="w-40 space-x-3 ml-3 flex justify-between items-center">
-                <Slider value={[(interviewer?.rapport || 10) / 10]} max={1} step={0.1} />
-                <span className="w-8 text-left">{(interviewer?.rapport || 10) / 10}</span>
+
+            <div className="grid grid-cols-2 gap-x-6 gap-y-5 p-5 rounded-xl bg-surface-sunken border border-border-subtle">
+              {SIGNALS.map((s) => (
+                <SignalBar
+                  key={s.key}
+                  value={signals[s.key]}
+                  label={s.label}
+                  description={s.description}
+                />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 mt-1">
+              <div className="flex flex-col p-3 rounded-lg bg-surface-elevated border border-border-subtle">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Model
+                </span>
+                <span className="font-mono text-xs text-foreground mt-1 truncate">gpt-4o</span>
+              </div>
+              <div className="flex flex-col p-3 rounded-lg bg-surface-elevated border border-border-subtle">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Voice
+                </span>
+                <span className="font-mono text-xs text-foreground mt-1 truncate">Retell · v2</span>
+              </div>
+              <div className="flex flex-col p-3 rounded-lg bg-surface-elevated border border-border-subtle">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Status
+                </span>
+                <span className="font-mono text-xs text-success mt-1">online</span>
               </div>
             </div>
           </div>
-          <div className=" mt-2 flex flex-col justify-start items-start">
-            <div className="flex flex-row justify-between items-center mb-2">
-              <h4 className="w-20 text-left">Exploration</h4>
-              <div className="w-40 space-x-3 ml-3 flex justify-between items-center">
-                <Slider value={[(interviewer?.exploration || 10) / 10]} max={1} step={0.1} />
-                <span className="w-8 text-left">{(interviewer?.exploration || 10) / 10}</span>
-              </div>
-            </div>
-            <div className="flex flex-row justify-between items-center ">
-              <h4 className="w-20 text-left">Speed</h4>
-              <div className="w-40 space-x-3 ml-3 flex justify-between items-center">
-                <Slider value={[(interviewer?.speed || 10) / 10]} max={1} step={0.1} />
-                <span className="w-8 text-left">{(interviewer?.speed || 10) / 10}</span>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
+      </ModalBody>
     </div>
   );
 }

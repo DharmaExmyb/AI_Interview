@@ -1,6 +1,5 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import type { Question } from "@/types/interview";
 import { Trash2 } from "lucide-react";
 
@@ -11,118 +10,99 @@ interface QuestionCardProps {
   onDelete: (id: string) => void;
 }
 
-const questionCard = ({
+const DEPTH_LEVELS: { value: 1 | 2 | 3; label: string; tooltip: string }[] = [
+  { value: 1, label: "Low", tooltip: "Brief follow-up" },
+  { value: 2, label: "Medium", tooltip: "Moderate follow-up" },
+  { value: 3, label: "High", tooltip: "In-depth follow-up" },
+];
+
+const QuestionCard = ({
   questionNumber,
   questionData,
   onQuestionChange,
   onDelete,
 }: QuestionCardProps) => {
   return (
-    <>
-      <Card className="mb-5 pb-3">
-        <CardContent className="p-2 mx-5">
-          <div className="flex flex-row justify-between mt-3 items-baseline ">
-            <CardTitle className="text-lg">Question {questionNumber}</CardTitle>
-            <div className="flex flex-row items-start space-x-1">
-              <h3 className="text-base font-semibold mr-2">Depth Level: </h3>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      className={`text-xs h-7 ${
-                        questionData?.follow_up_count === 1 ? "" : "opacity-50"
-                      }`}
-                      onClick={() =>
-                        onQuestionChange(questionData.id, {
-                          ...questionData,
-                          follow_up_count: 1,
-                        })
-                      }
-                    >
-                      Low
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
-                    <p>Brief follow-up</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+    <div className="bg-surface-elevated border border-border-subtle rounded-xl overflow-hidden hover:border-border-strong transition-colors duration-base ease-out-expo">
+      <header className="flex items-center justify-between px-4 py-2.5 border-b border-border-subtle bg-surface-sunken/40">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-accent text-primary text-xs font-mono font-semibold tabular-nums">
+            {String(questionNumber).padStart(2, "0")}
+          </span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            Question
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mr-1">
+            Depth
+          </span>
+          <div className="inline-flex items-center bg-surface-sunken border border-border-subtle rounded-md p-0.5">
+            {DEPTH_LEVELS.map((d) => {
+              const active = questionData?.follow_up_count === d.value;
 
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      className={`text-xs h-7 ${
-                        questionData?.follow_up_count === 2 ? "" : "opacity-50"
-                      }`}
-                      onClick={() =>
-                        onQuestionChange(questionData.id, {
-                          ...questionData,
-                          follow_up_count: 2,
-                        })
-                      }
-                    >
-                      Medium
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
-                    <p>Moderate follow-up</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      className={`text-xs h-7 ${
-                        questionData?.follow_up_count === 3 ? "" : "opacity-50"
-                      }`}
-                      onClick={() =>
-                        onQuestionChange(questionData.id, {
-                          ...questionData,
-                          follow_up_count: 3,
-                        })
-                      }
-                    >
-                      High
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
-                    <p>In-depth follow-up</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </div>
+              return (
+                <TooltipProvider key={d.value}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        className={cn(
+                          "px-2 py-0.5 rounded text-[11px] font-medium transition-all duration-base ease-out-expo",
+                          active
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                        onClick={() =>
+                          onQuestionChange(questionData.id, {
+                            ...questionData,
+                            follow_up_count: d.value,
+                          })
+                        }
+                      >
+                        {d.label}
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
+                      <p className="text-xs">{d.tooltip}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              );
+            })}
           </div>
-          <div className="flex flex-row items-center">
-            <textarea
-              value={questionData?.question}
-              className="h-fit mt-3 pt-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-full px-3 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card"
-              placeholder="e.g. Can you tell me about a challenging project you’ve worked on?"
-              rows={3}
-              onChange={(e) =>
-                onQuestionChange(questionData.id, {
-                  ...questionData,
-                  question: e.target.value,
-                })
-              }
-              onBlur={(e) =>
-                onQuestionChange(questionData.id, {
-                  ...questionData,
-                  question: e.target.value.trim(),
-                })
-              }
-            />
-            <Trash2
-              className="cursor-pointer ml-3 text-danger hover:text-danger/80 transition-colors duration-base ease-out-expo"
-              size={24}
-              onClick={() => onDelete(questionData.id)}
-            />
-          </div>
-        </CardContent>
-      </Card>
-    </>
+          <button
+            type="button"
+            className="ml-1 p-1.5 rounded-md text-muted-foreground hover:text-danger hover:bg-danger-subtle transition-colors duration-base ease-out-expo"
+            aria-label="Delete question"
+            onClick={() => onDelete(questionData.id)}
+          >
+            <Trash2 size={14} />
+          </button>
+        </div>
+      </header>
+      <div className="p-4">
+        <textarea
+          value={questionData?.question}
+          className="w-full bg-transparent text-foreground placeholder:text-muted-foreground text-sm leading-relaxed resize-none focus:outline-none"
+          placeholder="e.g. Can you tell me about a challenging project you've worked on?"
+          rows={3}
+          onChange={(e) =>
+            onQuestionChange(questionData.id, {
+              ...questionData,
+              question: e.target.value,
+            })
+          }
+          onBlur={(e) =>
+            onQuestionChange(questionData.id, {
+              ...questionData,
+              question: e.target.value.trim(),
+            })
+          }
+        />
+      </div>
+    </div>
   );
 };
-export default questionCard;
+
+export default QuestionCard;

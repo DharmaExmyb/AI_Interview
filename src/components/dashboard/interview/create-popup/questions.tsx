@@ -1,3 +1,4 @@
+import { ModalBody, ModalFooter, ModalHeader } from "@/components/dashboard/Modal";
 import QuestionCard from "@/components/dashboard/interview/create-popup/questionCard";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -5,8 +6,7 @@ import { useInterviews } from "@/contexts/interviews.context";
 import type { InterviewBase, Question } from "@/types/interview";
 import { useClerk, useOrganization } from "@clerk/nextjs";
 import axios from "axios";
-import { Plus } from "lucide-react";
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
@@ -65,7 +65,6 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
       interviewData.questions = questions;
       interviewData.description = description;
 
-      // Convert BigInts to strings if necessary
       const sanitizedInterviewData = {
         ...interviewData,
         interviewer_id: interviewData.interviewer_id.toString(),
@@ -73,7 +72,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
         logo_url: organization?.imageUrl || "",
       };
 
-      const response = await axios.post("/api/create-interview", {
+      await axios.post("/api/create-interview", {
         organizationName: organization?.name,
         interviewData: sanitizedInterviewData,
       });
@@ -92,89 +91,124 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
     prevQuestionLengthRef.current = questions.length;
   }, [questions.length]);
 
+  const totalSlots = interviewData.question_count;
+  const filled = questions.filter((q) => q.question.trim() !== "").length;
+  const isValid =
+    !isClicked &&
+    questions.length >= totalSlots &&
+    description.trim() !== "" &&
+    !questions.some((q) => q.question.trim() === "");
+
   return (
-    <div>
-      <div
-        className={`text-center px-1 flex flex-col justify-top items-center w-[38rem] ${
-          interviewData.question_count > 1 ? "h-[29rem]" : ""
-        } `}
-      >
-        <div className="relative flex justify-center w-full">
-          <ChevronLeft
-            className="absolute left-0 opacity-50 cursor-pointer hover:opacity-100 text-muted-foreground mr-36"
-            size={30}
-            onClick={() => {
-              setProceed(false);
-            }}
-          />
-          <h1 className="text-2xl font-semibold">Create Interview</h1>
-        </div>
-        <div className="my-3 text-left w-[96%] text-sm">
-          We will be using these questions during the interviews. Please make sure they are ok.
-        </div>
-        <ScrollArea className="flex flex-col justify-center items-center w-full mt-3">
-          {questions.map((question, index) => (
-            <QuestionCard
-              key={question.id}
-              questionNumber={index + 1}
-              questionData={question}
-              onDelete={handleDeleteQuestion}
-              onQuestionChange={handleInputChange}
-            />
-          ))}
-          <div ref={endOfListRef} />
-        </ScrollArea>
-        {questions.length < interviewData.question_count ? (
+    <div className="w-[40rem]">
+      <ModalHeader
+        eyebrow="Interview Setup"
+        title="Review questions"
+        subtitle="Tune the AI-generated questions and write the candidate-facing description."
+        pill={{ tone: "primary", label: "Step 2 of 2" }}
+        trailing={
           <button
             type="button"
-            className="opacity-75 hover:opacity-100 w-fit rounded-full transition-opacity duration-base ease-out-expo"
-            onClick={handleAddQuestion}
+            onClick={() => setProceed(false)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border-subtle bg-surface-elevated text-xs text-secondary hover:text-foreground hover:border-border-strong transition-colors duration-base ease-out-expo"
           >
-            <Plus size={45} strokeWidth={2.2} className="text-primary cursor-pointer" />
+            <ArrowLeft size={12} />
+            Back
           </button>
-        ) : (
-          <></>
-        )}
-      </div>
-      <p className="mt-3 mb-1 ml-2 font-medium">
-        Interview Description{" "}
-        <span
-          style={{ fontSize: "0.7rem", lineHeight: "0.66rem" }}
-          className="font-light text-xs italic w-full text-left block"
-        >
-          Note: Interviewees will see this description.
-        </span>
-      </p>
-      <textarea
-        value={description}
-        className="h-fit mt-3 mx-2 py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg px-3 w-full focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-        placeholder="Enter your interview description."
-        rows={3}
-        onChange={(e) => {
-          setDescription(e.target.value);
-        }}
-        onBlur={(e) => {
-          setDescription(e.target.value.trim());
-        }}
+        }
       />
-      <div className="flex flex-row justify-end items-end w-full">
+      <ModalBody>
+        <div className="flex flex-col gap-5">
+          <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <span>Questions</span>
+            <span className="font-mono normal-case tracking-normal tabular-nums">
+              <span className={filled === totalSlots ? "text-success" : "text-foreground"}>
+                {filled}
+              </span>
+              <span className="text-muted-foreground"> / {totalSlots} ready</span>
+            </span>
+          </div>
+
+          <ScrollArea className="max-h-[22rem] -mx-1 px-1">
+            <div className="flex flex-col gap-3">
+              {questions.map((question, index) => (
+                <QuestionCard
+                  key={question.id}
+                  questionNumber={index + 1}
+                  questionData={question}
+                  onDelete={handleDeleteQuestion}
+                  onQuestionChange={handleInputChange}
+                />
+              ))}
+              <div ref={endOfListRef} />
+            </div>
+          </ScrollArea>
+
+          {questions.length < totalSlots && (
+            <button
+              type="button"
+              className="self-center inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-border-strong text-secondary hover:text-foreground hover:border-primary hover:bg-accent transition-all duration-base ease-out-expo"
+              onClick={handleAddQuestion}
+            >
+              <Plus size={14} strokeWidth={2.2} className="text-primary" />
+              <span className="text-xs font-medium">Add question</span>
+              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                {questions.length + 1} / {totalSlots}
+              </span>
+            </button>
+          )}
+
+          <div>
+            <div className="flex items-baseline justify-between gap-3 mb-1.5">
+              <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Candidate description
+                <span className="ml-1 text-primary normal-case tracking-normal">*</span>
+              </span>
+              <span className="text-[10px] text-muted-foreground">Visible to interviewees</span>
+            </div>
+            <textarea
+              value={description}
+              className="h-fit py-2.5 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg px-3.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-popover transition-shadow duration-base ease-out-expo"
+              placeholder="Briefly describe the role, what to expect, and any prep guidance."
+              rows={3}
+              onChange={(e) => {
+                setDescription(e.target.value);
+              }}
+              onBlur={(e) => {
+                setDescription(e.target.value.trim());
+              }}
+            />
+          </div>
+        </div>
+      </ModalBody>
+      <ModalFooter
+        meta={
+          <span>
+            Step <span className="text-foreground">2</span> of 2 ·{" "}
+            {isValid ? (
+              <span className="text-success">all set</span>
+            ) : (
+              <span>complete every question + description</span>
+            )}
+          </span>
+        }
+      >
+        <Button variant="ghost" size="sm" onClick={() => setProceed(false)}>
+          Back
+        </Button>
         <Button
-          disabled={
-            isClicked ||
-            questions.length < interviewData.question_count ||
-            description.trim() === "" ||
-            questions.some((question) => question.question.trim() === "")
-          }
-          className="mr-5 mt-2"
+          size="sm"
+          disabled={!isValid}
           onClick={() => {
             setIsClicked(true);
             onSave();
           }}
         >
-          Save
+          Save & publish
         </Button>
-      </div>
+      </ModalFooter>
     </div>
   );
 }
+
 export default QuestionsPopup;
