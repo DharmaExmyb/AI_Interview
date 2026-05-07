@@ -88,11 +88,11 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
                   <input
                     type="text"
                     value={url}
-                    className="w-full p-2 border border-gray-300 bg-gray-100 rounded"
+                    className="w-full p-3 border border-border bg-surface text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                     readOnly
                   />
                 </div>
-                <Button className="flex items-center bg-indigo-600" onClick={copyLinkToClipboard}>
+                <Button className="flex items-center" onClick={copyLinkToClipboard}>
                   <Copy size={16} className="mr-2" />
                   {copiedLink ? "Copied" : "Copy URL"}
                 </Button>
@@ -102,7 +102,7 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
                   <input
                     type="text"
                     value={embedCode}
-                    className="w-full p-2 border border-gray-300 bg-gray-100 rounded"
+                    className="w-full p-3 border border-border bg-surface text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                     readOnly
                   />
                 </div>
@@ -117,7 +117,7 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
                       min="1050"
                       placeholder="Width"
                       value={embedWidth}
-                      className="w-full p-2 border border-gray-300 rounded"
+                      className="w-full p-3 border border-border bg-surface text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                       onChange={(e) => setEmbedWidth(Number(e.target.value))}
                       onBlur={(e) => {
                         const value = Math.max(1050, Number(e.target.value));
@@ -135,7 +135,7 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
                       min="700"
                       placeholder="Height"
                       value={embedHeight}
-                      className="w-full p-2 border border-gray-300 rounded"
+                      className="w-full p-3 border border-border bg-surface text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                       onChange={(e) => setEmbedHeight(Number(e.target.value))}
                       onBlur={(e) => {
                         const value = Math.max(700, Number(e.target.value));
@@ -144,7 +144,7 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
                     />
                   </div>
                 </div>
-                <Button className="flex items-center bg-indigo-600" onClick={copyEmbedToClipboard}>
+                <Button className="flex items-center" onClick={copyEmbedToClipboard}>
                   <Copy size={16} className="mr-2" />
                   {copiedEmbed ? "Copied" : "Copy Embed Code"}
                 </Button>

@@ -3,83 +3,220 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-border;
+  :root,
+  :root.dark {
+    /* === Surface layers (depth via stacking, not shadows) === */
+    --color-canvas: #08090a;
+    --color-surface: #0e0f11;
+    --color-surface-elevated: #18191b;
+    --color-surface-sunken: #050507;
+    --color-surface-overlay: rgba(8, 9, 10, 0.85);
+
+    /* === Borders (hairline) === */
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+    --color-border-default: rgba(255, 255, 255, 0.1);
+    --color-border-strong: rgba(255, 255, 255, 0.18);
+    --color-border-focus: rgba(94, 106, 210, 0.5);
+
+    /* === Text === */
+    --color-text-primary: #f7f7f8;
+    --color-text-secondary: #a6a6ae;
+    --color-text-tertiary: #6e6e78;
+    --color-text-disabled: #3f3f47;
+    --color-text-on-accent: #ffffff;
+
+    /* === Accent (override per tenant for V2 white-labeling) === */
+    --color-accent-default: #5e6ad2;
+    --color-accent-hover: #6e7ae2;
+    --color-accent-active: #4e5ac2;
+    --color-accent-subtle: rgba(94, 106, 210, 0.12);
+    --color-accent-muted: rgba(94, 106, 210, 0.08);
+
+    /* === Status (calibrated for dark — slightly desaturated) === */
+    --color-success: #4ade80;
+    --color-success-subtle: rgba(74, 222, 128, 0.12);
+    --color-warning: #fbbf24;
+    --color-warning-subtle: rgba(251, 191, 36, 0.12);
+    --color-danger: #f87171;
+    --color-danger-subtle: rgba(248, 113, 113, 0.12);
+    --color-info: #60a5fa;
+    --color-info-subtle: rgba(96, 165, 250, 0.12);
+
+    /* === shadcn/ui aliases — DO NOT REMOVE === */
+    --background: var(--color-canvas);
+    --foreground: var(--color-text-primary);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-text-primary);
+    --popover: var(--color-surface-elevated);
+    --popover-foreground: var(--color-text-primary);
+    --primary: var(--color-accent-default);
+    --primary-foreground: var(--color-text-on-accent);
+    --secondary: var(--color-surface-elevated);
+    --secondary-foreground: var(--color-text-primary);
+    --muted: var(--color-surface-elevated);
+    --muted-foreground: var(--color-text-secondary);
+    --accent: var(--color-accent-subtle);
+    --accent-foreground: var(--color-text-primary);
+    --destructive: var(--color-danger);
+    --destructive-foreground: var(--color-text-on-accent);
+    --border: var(--color-border-default);
+    --input: var(--color-border-default);
+    --ring: var(--color-border-focus);
+
+    /* === Typography === */
+    --font-sans: "Switzer", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 15px;
+    --text-md: 16px;
+    --text-lg: 18px;
+    --text-xl: 22px;
+    --text-2xl: 28px;
+    --text-3xl: 36px;
+    --text-4xl: 48px;
+    --text-5xl: 64px;
+
+    --leading-tight: 1.15;
+    --leading-snug: 1.35;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.7;
+
+    --tracking-tight: -0.02em;
+    --tracking-snug: -0.01em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.02em;
+    --tracking-wider: 0.06em;
+
+    /* === Spacing (4px base, generous scale) === */
+    --space-px: 1px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* === Radius === */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-full: 9999px;
+
+    --radius: var(--radius-lg);
+
+    /* === Shadow (subtle — depth comes from layering) === */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --shadow-accent-glow: 0 8px 24px rgba(94, 106, 210, 0.25);
+
+    /* === Motion === */
+    --duration-fast: 100ms;
+    --duration-base: 150ms;
+    --duration-medium: 220ms;
+    --duration-slow: 320ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background: radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        rgba(94, 106, 210, 0.08),
+        transparent 70%
+      ), var(--color-canvas);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--color-accent-subtle);
+    color: var(--color-text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-default);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-strong);
   }
 }
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+@layer utilities {
+  @keyframes live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(248, 113, 113, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(248, 113, 113, 0);
+    }
+  }
+  .animate-live-pulse {
+    animation: live-pulse 1.6s ease-out infinite;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+  @keyframes orb-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
   }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+  .animate-orb-pulse {
+    animation: orb-pulse 3s ease-out infinite;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  @keyframes wave {
+    0%,
+    100% {
+      height: 6px;
+    }
+    50% {
+      height: 24px;
+    }
+  }
+  .animate-wave {
+    animation: wave 1s ease-in-out infinite;
   }
 }
 

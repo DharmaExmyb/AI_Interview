@@ -64,28 +64,28 @@ function FileUpload({
   });
 
   return (
-    <div className="p-2 bg-white rounded-xl w-full h-24">
+    <div className="p-2 bg-card rounded-xl w-full h-24">
       {!isUploaded ? (
         <div
           {...getRootProps({
             className:
-              "border-dashed border-2 rounded-xl cursor-pointer bg-gray-50 py-4 flex justify-center items-center flex-col",
+              "border-dashed border-2 border-border rounded-xl cursor-pointer bg-surface-sunken py-4 flex justify-center items-center flex-col hover:border-primary transition-colors duration-base ease-out-expo",
           })}
         >
           <input {...getInputProps()} />
           <>
-            <Inbox className="w-8 h-8 text-blue-500" />
-            <p className="mt-2 text-sm text-slate-400">Drop PDF Here</p>
+            <Inbox className="w-8 h-8 text-info" />
+            <p className="mt-2 text-sm text-muted-foreground">Drop PDF Here</p>
           </>
         </div>
       ) : (
         <div className="text-left">
-          <p className="mt-2 text-sm text-slate-600">File uploaded successfully. {fileName}</p>
-          <p className="mt-2 text-xs text-slate-600">
+          <p className="mt-2 text-sm text-foreground">File uploaded successfully. {fileName}</p>
+          <p className="mt-2 text-xs text-secondary">
             Do you want to{" "}
             <button
               type="button"
-              className="underline text-slate-950 cursor-pointer font-semibold"
+              className="underline text-foreground cursor-pointer font-semibold"
               onClick={() => setIsUploaded(false)}
             >
               Reupload?

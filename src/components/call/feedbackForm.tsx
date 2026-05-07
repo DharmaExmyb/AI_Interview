@@ -36,7 +36,9 @@ export function FeedbackForm({ onSubmit, email }: FeedbackFormProps) {
           <button
             type="button"
             key={emoji}
-            className={`text-3xl ${satisfaction === emoji ? "border-2 border-indigo-600" : ""}`}
+            className={`text-3xl rounded-md p-1 transition-all duration-base ease-out-expo ${
+              satisfaction === emoji ? "ring-2 ring-primary ring-offset-2 ring-offset-popover" : ""
+            }`}
             onClick={() => setSatisfaction(emoji)}
           >
             {emoji}
@@ -51,7 +53,7 @@ export function FeedbackForm({ onSubmit, email }: FeedbackFormProps) {
       />
       <Button
         disabled={satisfaction === null && feedback.trim() === ""}
-        className="w-full bg-indigo-600 text-white"
+        className="w-full"
         onClick={handleSubmit}
       >
         Submit Feedback

@@ -2,7 +2,7 @@
 
 ## What this is
 
-**FoloUp** (`package.json` name `foloup-app`) is a multi-tenant SaaS web app that lets a company conduct **AI-powered voice interviews** with candidates. A hiring manager creates an "interview" (job description, objective, set of questions). The system generates a one-click shareable URL. A candidate opens the URL, the browser opens a real-time WebRTC voice channel to a Retell AI agent, the agent runs the interview using a GPT-4o LLM behind it, and after the call ends the transcript is analyzed by OpenAI to produce per-candidate scores, sentiment, soft-skills summary, and per-question summaries.
+**Pramaan** (`package.json` name `pramaan-app`) is a multi-tenant SaaS web app that lets a company conduct **AI-powered voice interviews** with candidates. A hiring manager creates an "interview" (job description, objective, set of questions). The system generates a one-click shareable URL. A candidate opens the URL, the browser opens a real-time WebRTC voice channel to a Retell AI agent, the agent runs the interview using a GPT-4o LLM behind it, and after the call ends the transcript is analyzed by OpenAI to produce per-candidate scores, sentiment, soft-skills summary, and per-question summaries.
 
 The original upstream is the open-source `FoloUp/FoloUp` repo on GitHub; this checkout is a fork at `0de34c3` on `main` (see `git log`).
 
@@ -28,7 +28,7 @@ The original upstream is the open-source `FoloUp/FoloUp` repo on GitHub; this ch
 
 ## The big picture in one paragraph
 
-The app is a Next.js 16 App-Router monolith deployed as a single Node service. Authentication is **Clerk** (with native organization support — every interview is scoped to a Clerk org). Storage is **Supabase Postgres** (accessed via the JS client, not Prisma — `prisma` is in `devDependencies` but no `prisma/` directory exists in this checkout). Voice calls are handled entirely by **Retell AI** via WebRTC; FoloUp never touches audio bytes. **OpenAI GPT-4o** generates interview questions, scores responses, and produces aggregated insights. State on the client is held in a stack of React Context providers wrapping `@tanstack/react-query`. Styling is Tailwind on top of an unfortunate mix of three component libraries (Radix/shadcn, MUI, NextUI).
+The app is a Next.js 16 App-Router monolith deployed as a single Node service. Authentication is **Clerk** (with native organization support — every interview is scoped to a Clerk org). Storage is **Supabase Postgres** (accessed via the JS client, not Prisma — `prisma` is in `devDependencies` but no `prisma/` directory exists in this checkout). Voice calls are handled entirely by **Retell AI** via WebRTC; Pramaan never touches audio bytes. **OpenAI GPT-4o** generates interview questions, scores responses, and produces aggregated insights. State on the client is held in a stack of React Context providers wrapping `@tanstack/react-query`. Styling is Tailwind on top of an unfortunate mix of three component libraries (Radix/shadcn, MUI, NextUI).
 
 ## Why this stack
 

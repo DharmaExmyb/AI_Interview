@@ -136,11 +136,11 @@ function EditInterview({ interview }: EditInterviewProps) {
 
   return (
     <div className=" h-screen z-[10] mx-2">
-      <div className="flex flex-col bg-gray-200 rounded-md min-h-[120px] p-2 pl-4">
+      <div className="flex flex-col bg-card border border-border-subtle rounded-2xl min-h-[120px] p-3 pl-5">
         <div>
           <button
             type="button"
-            className="mt-2 ml-1 pr-2 inline-flex items-center text-indigo-600 hover:cursor-pointer"
+            className="mt-2 ml-1 pr-2 inline-flex items-center text-primary hover:cursor-pointer transition-colors duration-base ease-out-expo hover:text-foreground"
             onClick={() => {
               router.push(`/interviews/${interview?.id}`);
             }}
@@ -157,7 +157,7 @@ function EditInterview({ interview }: EditInterviewProps) {
           <div className="flex flex-row gap-3">
             <Button
               disabled={isClicked}
-              className="bg-indigo-600 hover:bg-indigo-800 mt-2"
+              className="mt-2"
               onClick={() => {
                 setIsClicked(true);
                 onSave();
@@ -167,8 +167,12 @@ function EditInterview({ interview }: EditInterviewProps) {
             </Button>
             <AlertDialog>
               <AlertDialogTrigger>
-                <Button disabled={isClicked} className="bg-red-500 hover:bg-red-600 mr-5 mt-2 p-2">
-                  <TrashIcon size={16} className="" />
+                <Button
+                  disabled={isClicked}
+                  variant="destructive"
+                  className="mr-5 mt-2 p-2 h-10 w-10"
+                >
+                  <TrashIcon size={16} />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -181,7 +185,6 @@ function EditInterview({ interview }: EditInterviewProps) {
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction
-                    className="bg-indigo-600 hover:bg-indigo-800"
                     onClick={async () => {
                       await onDeleteInterviewClick();
                     }}
@@ -195,7 +198,7 @@ function EditInterview({ interview }: EditInterviewProps) {
         </div>
         <textarea
           value={description}
-          className="h-fit mt-3 ml-2 py-2 border-2 rounded-md w-[75%] px-2 border-gray-400"
+          className="h-fit mt-3 ml-2 py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-[75%] px-3 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
           placeholder="Enter your interview description here."
           rows={3}
           onChange={(e) => {
@@ -208,7 +211,7 @@ function EditInterview({ interview }: EditInterviewProps) {
         <p className="mt-3 mb-1 ml-2 font-medium">Objective</p>
         <textarea
           value={objective}
-          className="h-fit mt-3 ml-2 py-2 border-2 rounded-md w-[75%] px-2 border-gray-400"
+          className="h-fit mt-3 ml-2 py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-[75%] px-3 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
           placeholder="Enter your interview objective here."
           rows={3}
           onChange={(e) => setObjective(e.target.value)}
@@ -229,8 +232,10 @@ function EditInterview({ interview }: EditInterviewProps) {
                   >
                     <button
                       type="button"
-                      className={`w-[96px] overflow-hidden rounded-full ${
-                        selectedInterviewer === item.id ? "border-4 border-indigo-600" : ""
+                      className={`w-[96px] overflow-hidden rounded-full transition-all duration-base ease-out-expo ${
+                        selectedInterviewer === item.id
+                          ? "ring-2 ring-primary ring-offset-2 ring-offset-card"
+                          : ""
                       }`}
                       onClick={() => {
                         setSelectedInterviewer(item.id);
@@ -258,9 +263,7 @@ function EditInterview({ interview }: EditInterviewProps) {
             </span>
             <Switch
               checked={isAnonymous}
-              className={`ml-4 mt-1 border-2 border-gray-300 ${
-                isAnonymous ? "bg-indigo-600" : "bg-white"
-              }`}
+              className="ml-4 mt-1"
               onCheckedChange={(checked) => setIsAnonymous(checked)}
             />
           </div>
@@ -279,7 +282,7 @@ function EditInterview({ interview }: EditInterviewProps) {
               step="1"
               max="5"
               min={questions.length.toString()}
-              className="border-2 text-center focus:outline-none  bg-slate-100 rounded-md border-gray-500 w-14 px-2 py-0.5 ml-3"
+              className="border border-border bg-surface text-foreground text-center focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card rounded-lg w-14 px-2 py-1 ml-3"
               value={numQuestions}
               onChange={(e) => {
                 let value = e.target.value;
@@ -299,7 +302,7 @@ function EditInterview({ interview }: EditInterviewProps) {
               step="1"
               max="10"
               min="1"
-              className="border-2 text-center focus:outline-none bg-slate-100 rounded-md border-gray-500 w-14 px-2 py-0.5 ml-3"
+              className="border border-border bg-surface text-foreground text-center focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card rounded-lg w-14 px-2 py-1 ml-3"
               value={Number(duration)}
               onChange={(e) => {
                 let value = e.target.value;
@@ -314,7 +317,7 @@ function EditInterview({ interview }: EditInterviewProps) {
           </div>
         </div>
         <p className="mt-3 mb-1 ml-2 font-medium">Questions</p>
-        <ScrollArea className="flex ml-2 p-2 pr-4 mb-4 flex-col justify-center items-center w-[75%] max-h-[500px] bg-slate-100 rounded-md text-sm mt-3">
+        <ScrollArea className="flex ml-2 p-3 pr-4 mb-4 flex-col justify-center items-center w-[75%] max-h-[500px] bg-surface-elevated border border-border-subtle rounded-lg text-sm mt-3">
           {questions.map((question, index) => (
             <QuestionCard
               key={question.id}
@@ -328,13 +331,13 @@ function EditInterview({ interview }: EditInterviewProps) {
           {questions.length < numQuestions ? (
             <button
               type="button"
-              className="border-indigo-600 opacity-75 hover:opacity-100 w-fit text-center rounded-full mx-auto"
+              className="opacity-75 hover:opacity-100 w-fit text-center rounded-full mx-auto transition-opacity duration-base ease-out-expo"
               onClick={handleAddQuestion}
             >
               <Plus
                 size={45}
                 strokeWidth={2.2}
-                className="text-indigo-600 text-center cursor-pointer"
+                className="text-primary text-center cursor-pointer"
               />
             </button>
           ) : (

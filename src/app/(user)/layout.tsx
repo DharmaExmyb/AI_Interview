@@ -1,23 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "../globals.css";
 import Providers from "@/components/providers";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "FoloUp",
+  title: "Pramaan",
   description: "AI powered Interviews",
   openGraph: {
-    title: "FoloUp",
+    title: "Pramaan",
     description: "AI-powered Interviews",
-    siteName: "FoloUp",
+    siteName: "Pramaan",
     images: [
       {
-        url: "/foloup.png",
+        url: "/pramaan.png",
         width: 800,
         height: 600,
       },
@@ -33,23 +30,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/browser-user-icon.ico" />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
       </head>
-      <body className={inter.className}>
+      <body className="font-sans antialiased">
         <ClerkProvider dynamic>
           <Providers>
             {children}
             <Toaster
+              theme="dark"
               toastOptions={{
                 classNames: {
-                  toast: "bg-white border-2 border-indigo-400",
-                  title: "text-black",
-                  description: "text-red-400",
-                  actionButton: "bg-indigo-400",
-                  cancelButton: "bg-orange-400",
-                  closeButton: "bg-lime-400",
+                  toast: "bg-popover border border-border text-foreground",
+                  title: "text-foreground",
+                  description: "text-muted-foreground",
+                  actionButton: "bg-primary text-primary-foreground",
+                  cancelButton: "bg-secondary text-secondary-foreground",
+                  closeButton: "bg-secondary text-foreground",
                 },
               }}
             />

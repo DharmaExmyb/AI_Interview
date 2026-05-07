@@ -20,20 +20,20 @@ function CreateInterviewerButton() {
   return (
     <>
       <Card
-        className="p-0 inline-block cursor-pointer hover:scale-105 ease-in-out duration-300 h-40 w-36 ml-1 mr-3 rounded-xl shrink-0 overflow-hidden shadow-md"
+        className="p-0 inline-block cursor-pointer border-dashed border-border-strong transition-all duration-medium ease-out-expo hover:scale-105 hover:border-primary hover:bg-accent h-40 w-36 ml-1 mr-3 rounded-xl shrink-0 overflow-hidden"
         onClick={() => createInterviewers()}
       >
         <CardContent className="p-0">
           {isLoading ? (
             <div className="w-full h-20 overflow-hidden flex justify-center items-center">
-              <Loader2 size={40} className="animate-spin" />
+              <Loader2 size={40} className="animate-spin text-muted-foreground" />
             </div>
           ) : (
             <div className="w-full h-20 overflow-hidden flex justify-center items-center">
-              <Plus size={40} />
+              <Plus size={40} className="text-muted-foreground" />
             </div>
           )}
-          <p className="my-3 mx-auto text-xs text-wrap w-fit text-center">
+          <p className="my-3 mx-auto text-xs text-wrap w-fit text-center text-secondary">
             Create two Default Interviewers
           </p>
         </CardContent>

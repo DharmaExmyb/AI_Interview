@@ -12,7 +12,7 @@ export default function Modal({ open, onClose, closeOnOutsideClick = true, child
   return (
     <div
       className={`fixed z-50 inset-0 flex justify-center items-center transition-colors
-      ${open ? "visible bg-black/30" : "invisible"}
+      ${open ? "visible bg-canvas/80 backdrop-blur-sm" : "invisible"}
       `}
       onClick={closeOnOutsideClick ? onClose : () => {}}
       onKeyDown={(e) => {
@@ -23,7 +23,7 @@ export default function Modal({ open, onClose, closeOnOutsideClick = true, child
       role="presentation"
     >
       <div
-        className={`bg-white rounded-xl shadow p-6 transition-all
+        className={`bg-popover text-popover-foreground border border-border-subtle rounded-xl shadow-xl p-7 transition-all
         ${open ? "scale-100 opacity-100" : "scale-125 opacity-0"}
         `}
         onClick={(e) => e.stopPropagation()}
@@ -31,7 +31,7 @@ export default function Modal({ open, onClose, closeOnOutsideClick = true, child
       >
         <button
           type="button"
-          className="absolute top-2 right-2 p-1 rounded-lg text-gray-400 bg-white hover:text-gray-600"
+          className="absolute top-2 right-2 p-1 rounded-lg text-muted-foreground bg-transparent hover:text-foreground transition-colors duration-base ease-out-expo"
           onClick={onClose}
         >
           <X size={24} />

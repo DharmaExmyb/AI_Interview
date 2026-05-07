@@ -20,7 +20,7 @@ import { ResponseService } from "@/services/responses.service";
 import type { Interview } from "@/types/interview";
 import type { FeedbackData } from "@/types/response";
 import axios from "axios";
-import { AlarmClockIcon, ArrowUpRightSquareIcon, CheckCircleIcon, XCircleIcon } from "lucide-react";
+import { AlarmClockIcon, CheckCircleIcon, XCircleIcon } from "lucide-react";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import { RetellWebClient } from "retell-client-js-sdk";
@@ -264,14 +264,14 @@ function Call({ interview }: InterviewProps) {
   }, [isEnded]);
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
+    <div className="flex justify-center items-center min-h-screen bg-canvas">
       {isStarted && <TabSwitchWarning />}
-      <div className="bg-white rounded-md md:w-[80%] w-[90%]">
-        <Card className="h-[88vh] rounded-lg border-2 border-b-4 border-r-4 border-black text-xl font-bold transition-all  md:block dark:border-white ">
+      <div className="bg-card rounded-2xl md:w-[80%] w-[90%]">
+        <Card className="h-[88vh] rounded-2xl border border-border-subtle text-xl font-bold transition-all md:block">
           <div>
-            <div className="m-4 h-[15px] rounded-lg border-[1px]  border-black">
+            <div className="m-4 h-1.5 rounded-full bg-surface-elevated overflow-hidden">
               <div
-                className=" bg-indigo-600 h-[15px] rounded-lg"
+                className="bg-primary h-full rounded-full transition-[width] duration-medium ease-out-expo"
                 style={{
                   width: isEnded
                     ? "100%"
@@ -288,14 +288,17 @@ function Call({ interview }: InterviewProps) {
                 </CardTitle>
               )}
               {!isEnded && (
-                <div className="flex mt-2 flex-row">
+                <div className="flex mt-2 flex-row items-center">
                   <AlarmClockIcon
-                    className="text-indigo-600 h-[1rem] w-[1rem] rotate-0 scale-100  dark:-rotate-90 dark:scale-0 mr-2 font-bold"
+                    className="h-[1rem] w-[1rem] mr-2 font-bold text-primary"
                     style={{ color: interview.theme_color }}
                   />
-                  <div className="text-sm font-normal">
+                  <div className="text-sm font-normal text-secondary">
                     Expected duration:{" "}
-                    <span className="font-bold" style={{ color: interview.theme_color }}>
+                    <span
+                      className="font-bold text-primary tabular-nums"
+                      style={{ color: interview.theme_color }}
+                    >
                       {interviewTimeDuration} mins{" "}
                     </span>
                     or less
@@ -304,7 +307,7 @@ function Call({ interview }: InterviewProps) {
               )}
             </CardHeader>
             {!isStarted && !isEnded && !isOldUser && (
-              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2  border border-indigo-200 rounded-md p-2 m-2 bg-slate-50">
+              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2 border border-border-subtle rounded-xl p-3 m-2 bg-surface-elevated">
                 <div>
                   {interview?.logo_url && (
                     <div className="p-1 flex justify-center">
@@ -330,7 +333,7 @@ function Call({ interview }: InterviewProps) {
                       <div className="flex justify-center">
                         <input
                           value={email}
-                          className="h-fit mx-auto py-2 border-2 rounded-md w-[75%] self-center px-2 border-gray-400 text-sm font-normal"
+                          className="h-10 mx-auto py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-[75%] self-center px-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                           placeholder="Enter your email address"
                           onChange={(e) => setEmail(e.target.value)}
                         />
@@ -338,7 +341,7 @@ function Call({ interview }: InterviewProps) {
                       <div className="flex justify-center">
                         <input
                           value={name}
-                          className="h-fit mb-4 mx-auto py-2 border-2 rounded-md w-[75%] self-center px-2 border-gray-400 text-sm font-normal"
+                          className="h-10 mb-4 mx-auto py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-[75%] self-center px-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                           placeholder="Enter your first name"
                           onChange={(e) => setName(e.target.value)}
                         />
@@ -350,8 +353,8 @@ function Call({ interview }: InterviewProps) {
                   <Button
                     className="min-w-20 h-10 rounded-lg flex flex-row justify-center mb-8"
                     style={{
-                      backgroundColor: interview.theme_color ?? "#4F46E5",
-                      color: isLightColor(interview.theme_color ?? "#4F46E5") ? "black" : "white",
+                      backgroundColor: interview.theme_color ?? "#5E6AD2",
+                      color: isLightColor(interview.theme_color ?? "#5E6AD2") ? "black" : "white",
                     }}
                     disabled={Loading || (!interview?.is_anonymous && (!isValidEmail || !name))}
                     onClick={startConversation}
@@ -361,7 +364,8 @@ function Call({ interview }: InterviewProps) {
                   <AlertDialog>
                     <AlertDialogTrigger>
                       <Button
-                        className="bg-white border ml-2 text-black min-w-15 h-10 rounded-lg flex flex-row justify-center mb-8"
+                        variant="secondary"
+                        className="ml-2 min-w-15 h-10 rounded-lg flex flex-row justify-center mb-8"
                         style={{ borderColor: interview.theme_color }}
                         disabled={Loading}
                       >
@@ -375,7 +379,6 @@ function Call({ interview }: InterviewProps) {
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction
-                          className="bg-indigo-600 hover:bg-indigo-800"
                           onClick={async () => {
                             await onEndCallClick();
                           }}
@@ -390,13 +393,9 @@ function Call({ interview }: InterviewProps) {
             )}
             {isStarted && !isEnded && !isOldUser && (
               <div className="flex flex-row p-2 grow">
-                <div className="border-x-2 border-grey w-[50%] my-auto min-h-[70%]">
+                <div className="border-r border-border-subtle w-[50%] my-auto min-h-[70%]">
                   <div className="flex flex-col justify-evenly">
-                    <div
-                      className={
-                        "text-[22px] w-[80%] md:text-[26px] mt-4 min-h-[250px] mx-auto px-6"
-                      }
-                    >
+                    <div className="text-[22px] w-[80%] md:text-[26px] mt-4 min-h-[250px] mx-auto px-6 leading-snug text-foreground">
                       {lastInterviewerResponse}
                     </div>
                     <div className="flex flex-col mx-auto justify-center items-center align-middle">
@@ -405,13 +404,13 @@ function Call({ interview }: InterviewProps) {
                         alt="Image of the interviewer"
                         width={120}
                         height={120}
-                        className={`object-cover object-center mx-auto my-auto ${
+                        className={`object-cover object-center mx-auto my-auto rounded-full transition-shadow duration-base ease-out-expo ${
                           activeTurn === "agent"
-                            ? `border-4 border-[${interview.theme_color}] rounded-full`
+                            ? "ring-4 ring-primary ring-offset-2 ring-offset-card"
                             : ""
                         }`}
                       />
-                      <div className="font-semibold">Interviewer</div>
+                      <div className="font-semibold text-foreground mt-2">Interviewer</div>
                     </div>
                   </div>
                 </div>
@@ -419,9 +418,7 @@ function Call({ interview }: InterviewProps) {
                 <div className="flex flex-col justify-evenly w-[50%]">
                   <div
                     ref={lastUserResponseRef}
-                    className={
-                      "text-[22px] w-[80%] md:text-[26px] mt-4 mx-auto h-[250px] px-6 overflow-y-auto"
-                    }
+                    className="text-[22px] w-[80%] md:text-[26px] mt-4 mx-auto h-[250px] px-6 overflow-y-auto leading-snug text-foreground"
                   >
                     {lastUserResponse}
                   </div>
@@ -431,13 +428,13 @@ function Call({ interview }: InterviewProps) {
                       alt="Picture of the user"
                       width={120}
                       height={120}
-                      className={`object-cover object-center mx-auto my-auto ${
+                      className={`object-cover object-center mx-auto my-auto rounded-full transition-shadow duration-base ease-out-expo ${
                         activeTurn === "user"
-                          ? `border-4 border-[${interview.theme_color}] rounded-full`
+                          ? "ring-4 ring-primary ring-offset-2 ring-offset-card"
                           : ""
                       }`}
                     />
-                    <div className="font-semibold">You</div>
+                    <div className="font-semibold text-foreground mt-2">You</div>
                   </div>
                 </div>
               </div>
@@ -447,11 +444,12 @@ function Call({ interview }: InterviewProps) {
                 <AlertDialog>
                   <AlertDialogTrigger className="w-full">
                     <Button
-                      className=" bg-white text-black border  border-indigo-600 h-10 mx-auto flex flex-row justify-center mb-8"
+                      variant="outline"
+                      className="border border-primary h-10 mx-auto flex flex-row justify-center mb-8"
                       disabled={Loading}
                     >
                       End Interview{" "}
-                      <XCircleIcon className="h-[1.5rem] ml-2 w-[1.5rem] rotate-0 scale-100  dark:-rotate-90 dark:scale-0 text-red" />
+                      <XCircleIcon className="h-[1.5rem] ml-2 w-[1.5rem] text-danger" />
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -464,7 +462,6 @@ function Call({ interview }: InterviewProps) {
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
                       <AlertDialogAction
-                        className="bg-indigo-600 hover:bg-indigo-800"
                         onClick={async () => {
                           await onEndCallClick();
                         }}
@@ -478,10 +475,10 @@ function Call({ interview }: InterviewProps) {
             )}
 
             {isEnded && !isOldUser && (
-              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2  border border-indigo-200 rounded-md p-2 m-2 bg-slate-50  absolute -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2 border border-border-subtle rounded-xl p-3 m-2 bg-surface-elevated  absolute -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                 <div>
                   <div className="p-2 font-normal text-base mb-4 whitespace-pre-line">
-                    <CheckCircleIcon className="h-[2rem] w-[2rem] mx-auto my-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-indigo-500 " />
+                    <CheckCircleIcon className="h-[2rem] w-[2rem] mx-auto my-4 text-success" />
                     <p className="text-lg font-semibold text-center">
                       {isStarted
                         ? "Thank you for taking the time to participate in this interview"
@@ -496,10 +493,7 @@ function Call({ interview }: InterviewProps) {
                   {!isFeedbackSubmitted && (
                     <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                       <AlertDialogTrigger className="w-full flex justify-center">
-                        <Button
-                          className="bg-indigo-600 text-white h-10 mt-4 mb-4"
-                          onClick={() => setIsDialogOpen(true)}
-                        >
+                        <Button className="h-10 mt-4 mb-4" onClick={() => setIsDialogOpen(true)}>
                           Provide Feedback
                         </Button>
                       </AlertDialogTrigger>
@@ -512,10 +506,10 @@ function Call({ interview }: InterviewProps) {
               </div>
             )}
             {isOldUser && (
-              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2  border border-indigo-200 rounded-md p-2 m-2 bg-slate-50  absolute -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+              <div className="w-fit min-w-[400px] max-w-[400px] mx-auto mt-2 border border-border-subtle rounded-xl p-3 m-2 bg-surface-elevated  absolute -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
                 <div>
                   <div className="p-2 font-normal text-base mb-4 whitespace-pre-line">
-                    <CheckCircleIcon className="h-[2rem] w-[2rem] mx-auto my-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-indigo-500 " />
+                    <CheckCircleIcon className="h-[2rem] w-[2rem] mx-auto my-4 text-success" />
                     <p className="text-lg font-semibold text-center">
                       You have already responded in this interview or you are not eligible to
                       respond. Thank you!
@@ -530,20 +524,14 @@ function Call({ interview }: InterviewProps) {
             )}
           </div>
         </Card>
-        <a
-          className="flex flex-row justify-center align-middle mt-3"
-          href="https://folo-up.co/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <div className="text-center text-md font-semibold mr-2  ">
+        <div className="flex flex-row justify-center align-middle mt-3">
+          <div className="text-center text-sm font-medium text-muted-foreground">
             Powered by{" "}
-            <span className="font-bold">
-              Folo<span className="text-indigo-600">Up</span>
+            <span className="font-semibold text-foreground" style={{ letterSpacing: "-0.02em" }}>
+              Pramaan
             </span>
           </div>
-          <ArrowUpRightSquareIcon className="h-[1.5rem] w-[1.5rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-indigo-500 " />
-        </a>
+        </div>
       </div>
     </div>
   );

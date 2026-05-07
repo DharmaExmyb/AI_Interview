@@ -48,12 +48,7 @@ function TabSwitchWarning() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogAction
-            className="bg-indigo-400 hover:bg-indigo-600 text-white"
-            onClick={handleUnderstand}
-          >
-            I understand
-          </AlertDialogAction>
+          <AlertDialogAction onClick={handleUnderstand}>I understand</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

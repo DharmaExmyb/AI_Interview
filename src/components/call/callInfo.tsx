@@ -158,7 +158,7 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
         </div>
       ) : (
         <>
-          <div className="bg-slate-200 rounded-2xl min-h-[120px] p-4 px-5 y-3">
+          <div className="bg-card border border-border-subtle rounded-2xl min-h-[120px] p-5 px-6">
             <div className="flex flex-col justify-between bt-2">
               {/* <p className="font-semibold my-2 ml-2">
                 Response Analysis and Insights
@@ -167,7 +167,7 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                 <div className="flex justify-between items-center pb-4 pr-2">
                   <button
                     type="button"
-                    className="inline-flex items-center text-indigo-600 hover:cursor-pointer"
+                    className="inline-flex items-center text-primary hover:cursor-pointer transition-colors duration-base ease-out-expo hover:text-foreground"
                     onClick={() => {
                       router.push(`/interviews/${interviewId}`);
                     }}
@@ -176,7 +176,7 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                     <p className="text-sm font-semibold">Back to Summary</p>
                   </button>
                   {tabSwitchCount && tabSwitchCount > 0 && (
-                    <p className="text-sm font-semibold text-red-500 bg-red-200 rounded-sm px-2 py-1">
+                    <p className="text-sm font-semibold text-danger bg-danger-subtle border border-danger/20 rounded-md px-2 py-1">
                       Tab Switching Detected
                     </p>
                   )}
@@ -205,31 +205,31 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                         onCandidateStatusChange(call_id, newValue);
                       }}
                     >
-                      <SelectTrigger className="w-[180px]  bg-slate-50 rounded-2xl">
+                      <SelectTrigger className="w-[180px] bg-surface border-border rounded-lg">
                         <SelectValue placeholder="Not Selected" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value={CandidateStatus.NO_STATUS}>
                           <div className="flex items-center">
-                            <div className="w-3 h-3 bg-gray-400 rounded-full mr-2" />
+                            <div className="w-3 h-3 bg-muted-foreground rounded-full mr-2" />
                             No Status
                           </div>
                         </SelectItem>
                         <SelectItem value={CandidateStatus.NOT_SELECTED}>
                           <div className="flex items-center">
-                            <div className="w-3 h-3 bg-red-500 rounded-full mr-2" />
+                            <div className="w-3 h-3 bg-danger rounded-full mr-2" />
                             Not Selected
                           </div>
                         </SelectItem>
                         <SelectItem value={CandidateStatus.POTENTIAL}>
                           <div className="flex items-center">
-                            <div className="w-3 h-3 bg-yellow-500 rounded-full mr-2" />
+                            <div className="w-3 h-3 bg-warning rounded-full mr-2" />
                             Potential
                           </div>
                         </SelectItem>
                         <SelectItem value={CandidateStatus.SELECTED}>
                           <div className="flex items-center">
-                            <div className="w-3 h-3 bg-green-500 rounded-full mr-2" />
+                            <div className="w-3 h-3 bg-success rounded-full mr-2" />
                             Selected
                           </div>
                         </SelectItem>
@@ -237,7 +237,11 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                     </Select>
                     <AlertDialog>
                       <AlertDialogTrigger>
-                        <Button disabled={isClicked} className="bg-red-500 hover:bg-red-600 p-2">
+                        <Button
+                          disabled={isClicked}
+                          variant="destructive"
+                          className="p-2 h-10 w-10"
+                        >
                           <TrashIcon size={16} className="" />
                         </Button>
                       </AlertDialogTrigger>
@@ -256,7 +260,6 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                           <AlertDialogCancel>Cancel</AlertDialogCancel>
 
                           <AlertDialogAction
-                            className="bg-indigo-600 hover:bg-indigo-800"
                             onClick={async () => {
                               await onDeleteResponseClick();
                             }}
@@ -286,19 +289,19 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
             </div>
             {/* <div>{call.}</div> */}
           </div>
-          <div className="bg-slate-200 rounded-2xl min-h-[120px] p-4 px-5 my-3">
+          <div className="bg-card border border-border-subtle rounded-2xl min-h-[120px] p-5 px-6 my-3">
             <p className="font-semibold my-2">General Summary</p>
 
             <div className="grid grid-cols-3 gap-4 my-2 mt-4 ">
               {analytics?.overallScore !== undefined && (
-                <div className="flex flex-col gap-3 text-sm p-4 rounded-2xl bg-slate-50">
+                <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
                   <div className="flex flex-row gap-2 align-middle">
                     <CircularProgress
                       classNames={{
                         svg: "w-28 h-28 drop-shadow-md",
-                        indicator: "stroke-indigo-600",
-                        track: "stroke-indigo-600/10",
-                        value: "text-3xl font-semibold text-indigo-600",
+                        indicator: "stroke-primary",
+                        track: "stroke-primary/10",
+                        value: "text-3xl font-semibold text-primary tabular-nums",
                       }}
                       value={analytics?.overallScore}
                       strokeWidth={4}
@@ -320,14 +323,14 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                 </div>
               )}
               {analytics?.communication && (
-                <div className="flex flex-col gap-3 text-sm p-4 rounded-2xl bg-slate-50">
+                <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
                   <div className="flex flex-row gap-2 align-middle">
                     <CircularProgress
                       classNames={{
                         svg: "w-28 h-28 drop-shadow-md",
-                        indicator: "stroke-indigo-600",
-                        track: "stroke-indigo-600/10",
-                        value: "text-3xl font-semibold text-indigo-600",
+                        indicator: "stroke-primary",
+                        track: "stroke-primary/10",
+                        value: "text-3xl font-semibold text-primary tabular-nums",
                       }}
                       value={analytics?.communication.score}
                       maxValue={10}
@@ -356,8 +359,8 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                   </div>
                 </div>
               )}
-              <div className="flex flex-col gap-3 text-sm p-4 rounded-2xl bg-slate-50">
-                <div className="flex flex-row gap-2  align-middle">
+              <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
+                <div className="flex flex-row gap-2 align-middle">
                   <p className="my-auto">User Sentiment: </p>
                   <p className="font-medium my-auto">
                     {call?.call_analysis?.user_sentiment === undefined ? (
@@ -370,11 +373,11 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                   <div
                     className={`${
                       call?.call_analysis?.user_sentiment === "Neutral"
-                        ? "text-yellow-500"
+                        ? "text-warning"
                         : call?.call_analysis?.user_sentiment === "Negative"
-                          ? "text-red-500"
+                          ? "text-danger"
                           : call?.call_analysis?.user_sentiment === "Positive"
-                            ? "text-green-500"
+                            ? "text-success"
                             : "text-transparent"
                     } text-xl`}
                   >
@@ -396,7 +399,7 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
             </div>
           </div>
           {analytics?.questionSummaries && analytics.questionSummaries.length > 0 && (
-            <div className="bg-slate-200 rounded-2xl min-h-[120px] p-4 px-5 my-3">
+            <div className="bg-card border border-border-subtle rounded-2xl min-h-[120px] p-5 px-6 my-3">
               <p className="font-semibold my-2 mb-4">Question Summary</p>
               <ScrollArea className="rounded-md h-72 text-sm mt-3 py-3 leading-6 overflow-y-scroll whitespace-pre-line px-2">
                 {analytics?.questionSummaries.map((qs, index) => (
@@ -410,11 +413,11 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
               </ScrollArea>
             </div>
           )}
-          <div className="bg-slate-200 rounded-2xl min-h-[150px] max-h-[500px] p-4 px-5 mb-[150px]">
+          <div className="bg-card border border-border-subtle rounded-2xl min-h-[150px] max-h-[500px] p-5 px-6 mb-[150px]">
             <p className="font-semibold my-2 mb-4">Transcript</p>
             <ScrollArea className="rounded-2xl text-sm h-96  overflow-y-auto whitespace-pre-line px-2">
               <div
-                className="text-sm p-4 rounded-2xl leading-5 bg-slate-50"
+                className="text-sm p-5 rounded-2xl leading-relaxed bg-surface-elevated border border-border-subtle"
                 // biome-ignore lint/security/noDangerouslySetInnerHtml: required for markdown rendering
                 dangerouslySetInnerHTML={{ __html: marked(transcript) }}
               />

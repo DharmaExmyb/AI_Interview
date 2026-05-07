@@ -25,9 +25,9 @@ function Interviews() {
     return (
       <>
         <div className="flex flex-row">
-          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-gray-300" />
-          <div className="h-60 w-56 ml-1 mr-3  mt-3 flex-none animate-pulse rounded-xl bg-gray-300" />
-          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-gray-300" />
+          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
+          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
+          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
         </div>
       </>
     );
@@ -87,17 +87,17 @@ function Interviews() {
     <main className="p-8 pt-0 ml-12 mr-auto rounded-md">
       <div className="flex flex-col items-left">
         <h2 className="mr-2 text-2xl font-semibold tracking-tight mt-8">My Interviews</h2>
-        <h3 className=" text-sm tracking-tight text-gray-600 font-medium ">
+        <h3 className="text-sm tracking-tight text-muted-foreground font-medium">
           Start getting responses now!
         </h3>
         <div className="relative flex items-center mt-1 flex-wrap">
           {currentPlan === "free_trial_over" ? (
-            <Card className=" flex bg-gray-200 items-center border-dashed border-gray-700 border-2 hover:scale-105 ease-in-out duration-300 h-60 w-56 ml-1 mr-3 mt-4 rounded-xl shrink-0 overflow-hidden shadow-md">
+            <Card className="flex bg-surface-elevated items-center border-dashed border-border-strong border-2 transition-transform duration-medium ease-out-expo hover:scale-105 h-60 w-56 ml-1 mr-3 mt-4 rounded-xl shrink-0 overflow-hidden">
               <CardContent className="flex items-center flex-col mx-auto">
                 <div className="flex flex-col justify-center items-center w-full overflow-hidden">
-                  <Plus size={90} strokeWidth={0.5} className="text-gray-700" />
+                  <Plus size={90} strokeWidth={0.5} className="text-muted-foreground" />
                 </div>
-                <CardTitle className="p-0 text-md text-center">
+                <CardTitle className="p-0 text-md text-center text-foreground">
                   You cannot create any more interviews unless you upgrade
                 </CardTitle>
               </CardContent>
@@ -112,7 +112,7 @@ function Interviews() {
               {isModalOpen && (
                 <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)}>
                   <div className="flex flex-col space-y-4">
-                    <div className="flex justify-center text-indigo-600">
+                    <div className="flex justify-center text-primary">
                       <Gem />
                     </div>
                     <h3 className="text-xl font-semibold text-center">Upgrade to Pro</h3>

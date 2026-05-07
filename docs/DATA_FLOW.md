@@ -1,6 +1,6 @@
 # DATA_FLOW
 
-Three flows define this product. If you understand these, you understand FoloUp.
+Three flows define this product. If you understand these, you understand Pramaan.
 
 1. **Bootstrap & Interview creation** — what happens when a hiring user signs in and builds an interview.
 2. **Candidate call** — what happens when a candidate opens the share link and talks to the AI.
@@ -207,7 +207,7 @@ Key files:
 
 Voice traffic flow:
 
-- The browser establishes a **direct WebRTC connection to Retell** using the `access_token` returned by `createWebCall`. FoloUp's server is not in the audio path. This is why no media handling, no recording storage, and no streaming endpoints exist in this codebase.
+- The browser establishes a **direct WebRTC connection to Retell** using the `access_token` returned by `createWebCall`. Pramaan's server is not in the audio path. This is why no media handling, no recording storage, and no streaming endpoints exist in this codebase.
 - Transcript "update" events arrive at the browser via the websocket part of the Retell SDK. The component only keeps `lastInterviewerResponse` and `lastUserResponse` — it does **not** maintain a full transcript locally. The full transcript is fetched later from Retell via `/api/get-call`.
 
 Dynamic variables sent to the agent (`Call.startConversation`):

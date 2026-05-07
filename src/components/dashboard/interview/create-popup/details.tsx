@@ -136,7 +136,7 @@ function DetailsPopup({
             <h3 className="text-sm font-medium">Interview Name:</h3>
             <input
               type="text"
-              className="border-b-2 focus:outline-none border-gray-500 px-2 w-96 py-0.5 ml-3"
+              className="border-b border-border bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-base ease-out-expo px-2 w-96 py-1 ml-3"
               placeholder="e.g. Name of the Interview"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -163,12 +163,14 @@ function DetailsPopup({
                       setOpenInterviewerDetails(true);
                     }}
                   >
-                    <Info size={18} color="#4f46e5" strokeWidth={2.2} />
+                    <Info size={18} className="text-primary" strokeWidth={2.2} />
                   </button>
                   <button
                     type="button"
-                    className={`w-[96px] overflow-hidden rounded-full ${
-                      selectedInterviewer === item.id ? "border-4 border-indigo-600" : ""
+                    className={`w-[96px] overflow-hidden rounded-full transition-all duration-base ease-out-expo ${
+                      selectedInterviewer === item.id
+                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+                        : ""
                     }`}
                     onClick={() => setSelectedInterviewer(item.id)}
                   >
@@ -204,7 +206,7 @@ function DetailsPopup({
           <h3 className="text-sm font-medium">Objective:</h3>
           <Textarea
             value={objective}
-            className="h-24 mt-2 border-2 border-gray-500 w-[33.2rem]"
+            className="h-24 mt-2 w-[33.2rem]"
             placeholder="e.g. Find best candidates based on their technical skills and previous projects."
             onChange={(e) => setObjective(e.target.value)}
             onBlur={(e) => setObjective(e.target.value.trim())}
@@ -226,7 +228,7 @@ function DetailsPopup({
               </span>
               <Switch
                 checked={isAnonymous}
-                className={`ml-4 mt-1 ${isAnonymous ? "bg-indigo-600" : "bg-[#E6E7EB]"}`}
+                className="ml-4 mt-1"
                 onCheckedChange={(checked) => setIsAnonymous(checked)}
               />
             </div>
@@ -245,7 +247,7 @@ function DetailsPopup({
                 step="1"
                 max="5"
                 min="1"
-                className="border-b-2 text-center focus:outline-none  border-gray-500 w-14 px-2 py-0.5 ml-3"
+                className="border-b border-border bg-transparent text-foreground text-center focus:outline-none focus:border-primary transition-colors duration-base ease-out-expo w-14 px-2 py-1 ml-3"
                 value={numQuestions}
                 onChange={(e) => {
                   let value = e.target.value;
@@ -265,7 +267,7 @@ function DetailsPopup({
                 step="1"
                 max="10"
                 min="1"
-                className="border-b-2 text-center focus:outline-none  border-gray-500 w-14 px-2 py-0.5 ml-3"
+                className="border-b border-border bg-transparent text-foreground text-center focus:outline-none focus:border-primary transition-colors duration-base ease-out-expo w-14 px-2 py-1 ml-3"
                 value={duration}
                 onChange={(e) => {
                   let value = e.target.value;
@@ -290,7 +292,7 @@ function DetailsPopup({
                   selectedInterviewer !== BigInt(0)
                 ) || isClicked
               }
-              className="bg-indigo-600 hover:bg-indigo-800  w-40"
+              className="w-40"
               onClick={() => {
                 setIsClicked(true);
                 onGenrateQuestions();
@@ -308,7 +310,8 @@ function DetailsPopup({
                   selectedInterviewer !== BigInt(0)
                 ) || isClicked
               }
-              className="bg-indigo-600 w-40 hover:bg-indigo-800"
+              variant="secondary"
+              className="w-40"
               onClick={() => {
                 setIsClicked(true);
                 onManual();

@@ -58,8 +58,8 @@ function InterviewHome({ params, searchParams }: Props) {
   const [isViewed, setIsViewed] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [showColorPicker, setShowColorPicker] = useState<boolean>(false);
-  const [themeColor, setThemeColor] = useState<string>("#4F46E5");
-  const [iconColor, seticonColor] = useState<string>("#4F46E5");
+  const [themeColor, setThemeColor] = useState<string>("#5E6AD2");
+  const [iconColor, seticonColor] = useState<string>("#5E6AD2");
   const { organization } = useOrganization();
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
 
@@ -84,8 +84,8 @@ function InterviewHome({ params, searchParams }: Props) {
         setInterview(response);
         setIsActive(response.is_active);
         setIsViewed(response.is_viewed);
-        setThemeColor(response.theme_color ?? "#4F46E5");
-        seticonColor(response.theme_color ?? "#4F46E5");
+        setThemeColor(response.theme_color ?? "#5E6AD2");
+        seticonColor(response.theme_color ?? "#5E6AD2");
         setLoading(true);
       } catch (error) {
         console.error(error);
@@ -235,18 +235,18 @@ function InterviewHome({ params, searchParams }: Props) {
   };
 
   return (
-    <div className="flex flex-col w-full h-full m-2 bg-white">
+    <div className="flex flex-col w-full h-full m-2 bg-background">
       {loading ? (
         <div className="flex flex-col items-center justify-center h-[80%] w-full">
           <LoaderWithText />
         </div>
       ) : (
         <>
-          <div className="flex flex-row p-3 pt-4 justify-center gap-6 items-center sticky top-2 bg-white">
+          <div className="flex flex-row p-3 pt-4 justify-center gap-6 items-center sticky top-2 bg-background">
             <div className="font-bold text-md">{interview?.name}</div>
 
             <div
-              className="w-5 h-5 rounded-full border-2 border-white shadow"
+              className="w-5 h-5 rounded-full border-2 border-border-subtle shadow-sm"
               style={{ backgroundColor: iconColor }}
             />
 
@@ -258,9 +258,7 @@ function InterviewHome({ params, searchParams }: Props) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    className={
-                      "bg-transparent shadow-none relative text-xs text-indigo-600 px-1 h-7 hover:scale-110 hover:bg-transparent"
-                    }
+                    className="bg-transparent shadow-none relative text-xs text-primary px-1 h-7 hover:scale-110 hover:bg-transparent transition-transform duration-base ease-out-expo"
                     variant={"secondary"}
                     onClick={(event) => {
                       event.stopPropagation();
@@ -270,8 +268,12 @@ function InterviewHome({ params, searchParams }: Props) {
                     <Share2 size={16} />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="bg-zinc-300" side="bottom" sideOffset={4}>
-                  <span className="text-black flex flex-row gap-4">Share</span>
+                <TooltipContent
+                  className="bg-popover text-popover-foreground border border-border-subtle"
+                  side="bottom"
+                  sideOffset={4}
+                >
+                  <span className="flex flex-row gap-4">Share</span>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -279,7 +281,7 @@ function InterviewHome({ params, searchParams }: Props) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    className="bg-transparent shadow-none text-xs text-indigo-600 px-0 h-7 hover:scale-110 relative"
+                    className="bg-transparent shadow-none text-xs text-primary px-0 h-7 hover:scale-110 hover:bg-transparent relative transition-transform duration-base ease-out-expo"
                     onClick={(event) => {
                       event.stopPropagation();
                       seeInterviewPreviewPage();
@@ -288,8 +290,12 @@ function InterviewHome({ params, searchParams }: Props) {
                     <Eye />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="bg-zinc-300" side="bottom" sideOffset={4}>
-                  <span className="text-black flex flex-row gap-4">Preview</span>
+                <TooltipContent
+                  className="bg-popover text-popover-foreground border border-border-subtle"
+                  side="bottom"
+                  sideOffset={4}
+                >
+                  <span className="flex flex-row gap-4">Preview</span>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -297,7 +303,7 @@ function InterviewHome({ params, searchParams }: Props) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    className="bg-transparent shadow-none text-xs text-indigo-600 px-0 h-7 hover:scale-110 relative"
+                    className="bg-transparent shadow-none text-xs text-primary px-0 h-7 hover:scale-110 hover:bg-transparent relative transition-transform duration-base ease-out-expo"
                     onClick={(event) => {
                       event.stopPropagation();
                       setShowColorPicker(!showColorPicker);
@@ -306,8 +312,12 @@ function InterviewHome({ params, searchParams }: Props) {
                     <Palette size={19} />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="bg-zinc-300" side="bottom" sideOffset={4}>
-                  <span className="text-black flex flex-row gap-4">Theme Color</span>
+                <TooltipContent
+                  className="bg-popover text-popover-foreground border border-border-subtle"
+                  side="bottom"
+                  sideOffset={4}
+                >
+                  <span className="flex flex-row gap-4">Theme Color</span>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -315,7 +325,7 @@ function InterviewHome({ params, searchParams }: Props) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    className="bg-transparent shadow-none text-xs text-indigo-600 px-0 h-7 hover:scale-110 relative"
+                    className="bg-transparent shadow-none text-xs text-primary px-0 h-7 hover:scale-110 hover:bg-transparent relative transition-transform duration-base ease-out-expo"
                     onClick={(event) => {
                       router.push(`/interviews/${resolvedParams.interviewId}?edit=true`);
                     }}
@@ -323,8 +333,12 @@ function InterviewHome({ params, searchParams }: Props) {
                     <Pencil size={16} />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="bg-zinc-300" side="bottom" sideOffset={4}>
-                  <span className="text-black flex flex-row gap-4">Edit</span>
+                <TooltipContent
+                  className="bg-popover text-popover-foreground border border-border-subtle"
+                  side="bottom"
+                  sideOffset={4}
+                >
+                  <span className="flex flex-row gap-4">Edit</span>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -335,7 +349,11 @@ function InterviewHome({ params, searchParams }: Props) {
                   <span className="ms-3 my-auto text-sm">Inactive</span>
                   <TooltipProvider>
                     <Tooltip>
-                      <TooltipContent className="bg-zinc-300" side="bottom" sideOffset={4}>
+                      <TooltipContent
+                        className="bg-popover text-popover-foreground border border-border-subtle"
+                        side="bottom"
+                        sideOffset={4}
+                      >
                         Upgrade your plan to reactivate
                       </TooltipContent>
                     </Tooltip>
@@ -346,7 +364,7 @@ function InterviewHome({ params, searchParams }: Props) {
                   <span className="ms-3 my-auto text-sm">Active</span>
                   <Switch
                     checked={isActive}
-                    className={`ms-3 my-auto ${isActive ? "bg-indigo-600" : "bg-[#E6E7EB]"}`}
+                    className="ms-3 my-auto"
                     onCheckedChange={handleToggle}
                   />
                 </>
@@ -354,45 +372,45 @@ function InterviewHome({ params, searchParams }: Props) {
             </div>
           </div>
           <div className="flex flex-row w-full p-2 h-[85%] gap-1 ">
-            <div className="w-[20%] flex flex-col p-2 divide-y-2 rounded-sm border-2 border-slate-100">
+            <div className="w-[20%] flex flex-col p-2 divide-y divide-border-subtle rounded-lg border border-border-subtle">
               <div className="flex w-full justify-center py-2">
                 <Select
                   onValueChange={async (newValue: string) => {
                     setFilterStatus(newValue);
                   }}
                 >
-                  <SelectTrigger className="w-[95%] bg-slate-100 rounded-lg">
-                    <Filter size={18} className=" text-slate-400" />
+                  <SelectTrigger className="w-[95%] bg-surface rounded-lg">
+                    <Filter size={18} className="text-muted-foreground" />
                     <SelectValue placeholder="Filter By" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={CandidateStatus.NO_STATUS}>
                       <div className="flex items-center">
-                        <div className="w-3 h-3 bg-gray-400 rounded-full mr-2" />
+                        <div className="w-3 h-3 bg-muted-foreground rounded-full mr-2" />
                         No Status
                       </div>
                     </SelectItem>
                     <SelectItem value={CandidateStatus.NOT_SELECTED}>
                       <div className="flex items-center">
-                        <div className="w-3 h-3 bg-red-500 rounded-full mr-2" />
+                        <div className="w-3 h-3 bg-danger rounded-full mr-2" />
                         Not Selected
                       </div>
                     </SelectItem>
                     <SelectItem value={CandidateStatus.POTENTIAL}>
                       <div className="flex items-center">
-                        <div className="w-3 h-3 bg-yellow-500 rounded-full mr-2" />
+                        <div className="w-3 h-3 bg-warning rounded-full mr-2" />
                         Potential
                       </div>
                     </SelectItem>
                     <SelectItem value={CandidateStatus.SELECTED}>
                       <div className="flex items-center">
-                        <div className="w-3 h-3 bg-green-500 rounded-full mr-2" />
+                        <div className="w-3 h-3 bg-success rounded-full mr-2" />
                         Selected
                       </div>
                     </SelectItem>
                     <SelectItem value="ALL">
                       <div className="flex items-center">
-                        <div className="w-3 h-3 border-2 border-gray-300 rounded-full mr-2" />
+                        <div className="w-3 h-3 border-2 border-border-strong rounded-full mr-2" />
                         All
                       </div>
                     </SelectItem>
@@ -405,10 +423,10 @@ function InterviewHome({ params, searchParams }: Props) {
                   filterResponses().map((response) => (
                     <button
                       type="button"
-                      className={`p-2 rounded-md hover:bg-indigo-100 border-2 my-1 text-left text-xs ${
+                      className={`p-2 rounded-lg hover:bg-accent border my-1 text-left text-xs transition-colors duration-base ease-out-expo ${
                         resolvedSearchParams.call === response.call_id
-                          ? "bg-indigo-200"
-                          : "border-indigo-100"
+                          ? "bg-accent border-primary"
+                          : "border-border-subtle"
                       } flex flex-row justify-between cursor-pointer w-full`}
                       key={response?.id}
                       onClick={() => {
@@ -420,13 +438,13 @@ function InterviewHome({ params, searchParams }: Props) {
                     >
                       <div className="flex flex-row gap-1 items-center w-full">
                         {response.candidate_status === "NOT_SELECTED" ? (
-                          <div className="w-[5%] h-full bg-red-500 rounded-sm" />
+                          <div className="w-[5%] h-full bg-danger rounded-sm" />
                         ) : response.candidate_status === "POTENTIAL" ? (
-                          <div className="w-[5%] h-full bg-yellow-500 rounded-sm" />
+                          <div className="w-[5%] h-full bg-warning rounded-sm" />
                         ) : response.candidate_status === "SELECTED" ? (
-                          <div className="w-[5%] h-full bg-green-500 rounded-sm" />
+                          <div className="w-[5%] h-full bg-success rounded-sm" />
                         ) : (
-                          <div className="w-[5%] h-full bg-gray-400 rounded-sm" />
+                          <div className="w-[5%] h-full bg-muted-foreground rounded-sm" />
                         )}
                         <div className="flex items-center justify-between w-full">
                           <div className="flex flex-col my-auto">
@@ -440,7 +458,7 @@ function InterviewHome({ params, searchParams }: Props) {
                           <div className="flex flex-col items-center justify-center ml-auto flex-shrink-0">
                             {!response.is_viewed && (
                               <div className="w-4 h-4 flex items-center justify-center mb-1">
-                                <div className="text-indigo-500 text-xl leading-none">●</div>
+                                <div className="text-primary text-xl leading-none">●</div>
                               </div>
                             )}
                             <div
@@ -453,18 +471,18 @@ function InterviewHome({ params, searchParams }: Props) {
                                   <TooltipProvider>
                                     <Tooltip>
                                       <TooltipTrigger asChild>
-                                        <div className="w-6 h-6 rounded-full bg-white border-2 border-indigo-500 flex items-center justify-center">
-                                          <span className="text-indigo-500 text-xs font-semibold">
+                                        <div className="w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center">
+                                          <span className="text-primary text-xs font-semibold tabular-nums">
                                             {response?.analytics?.overallScore}
                                           </span>
                                         </div>
                                       </TooltipTrigger>
                                       <TooltipContent
-                                        className="bg-gray-500"
+                                        className="bg-popover text-popover-foreground border border-border-subtle"
                                         side="bottom"
                                         sideOffset={4}
                                       >
-                                        <span className="text-white font-normal flex flex-row gap-4">
+                                        <span className="font-normal flex flex-row gap-4">
                                           Overall Score
                                         </span>
                                       </TooltipContent>
@@ -478,7 +496,7 @@ function InterviewHome({ params, searchParams }: Props) {
                     </button>
                   ))
                 ) : (
-                  <p className="text-center text-gray-500">No responses to display</p>
+                  <p className="text-center text-muted-foreground">No responses to display</p>
                 )}
               </ScrollArea>
             </div>

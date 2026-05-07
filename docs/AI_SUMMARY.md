@@ -254,7 +254,7 @@ Files changed by the migration: `src/lib/openai.ts` (new), the four LLM call sit
 
 ## Closing observations
 
-This codebase has a lot of velocity baked in — most of the features that actually ship a product (auth, voice, AI, persistence) are bought from vendors, and the FoloUp glue around them is thin. That's the strength.
+This codebase has a lot of velocity baked in — most of the features that actually ship a product (auth, voice, AI, persistence) are bought from vendors, and the Pramaan glue around them is thin. That's the strength.
 
 The weakness is that the glue **trusts every layer** to enforce things that only the application can enforce: tenancy, auth on API routes, OpenAI cost discipline, idempotency. Production-readiness is mostly about adding those guardrails, not about reworking the architecture. The architecture is fine; the trust assumptions aren't.
 

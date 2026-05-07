@@ -43,7 +43,7 @@ graph TB
 
 The dashed edges are interesting:
 
-- **Browser ⇄ Retell**: voice audio never goes through FoloUp's server. The candidate's browser holds the WebRTC channel directly to Retell after Next.js hands back the `access_token` from `/api/register-call`.
+- **Browser ⇄ Retell**: voice audio never goes through Pramaan's server. The candidate's browser holds the WebRTC channel directly to Retell after Next.js hands back the `access_token` from `/api/register-call`.
 - **Retell → /api/response-webhook**: a Retell server-to-server webhook *should* notify on `call_started`, `call_ended`, `call_analyzed`. In this codebase it's broken (see `API_DOCUMENTATION.md`). The dashboard side compensates by polling `/api/get-call` whenever a hiring user opens an unanalysed response — the analysis is triggered lazily by a human view.
 
 ## Layered view

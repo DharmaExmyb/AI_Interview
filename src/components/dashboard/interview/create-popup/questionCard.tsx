@@ -19,7 +19,7 @@ const questionCard = ({
 }: QuestionCardProps) => {
   return (
     <>
-      <Card className=" shadow-md mb-5 pb-3 ">
+      <Card className="mb-5 pb-3">
         <CardContent className="p-2 mx-5">
           <div className="flex flex-row justify-between mt-3 items-baseline ">
             <CardTitle className="text-lg">Question {questionNumber}</CardTitle>
@@ -29,9 +29,9 @@ const questionCard = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
-                      className={`text-xs h-7  hover:bg-indigo-800  ${
-                        questionData?.follow_up_count === 1 ? "bg-indigo-600" : "opacity-50"
-                      } `}
+                      className={`text-xs h-7 ${
+                        questionData?.follow_up_count === 1 ? "" : "opacity-50"
+                      }`}
                       onClick={() =>
                         onQuestionChange(questionData.id, {
                           ...questionData,
@@ -42,8 +42,8 @@ const questionCard = ({
                       Low
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent className="bg-zinc-200">
-                    <p className="text-zinc-800">Brief follow-up</p>
+                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
+                    <p>Brief follow-up</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -52,9 +52,9 @@ const questionCard = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
-                      className={`text-xs h-7  hover:bg-indigo-800 ${
-                        questionData?.follow_up_count === 2 ? "bg-indigo-600" : "opacity-50"
-                      } `}
+                      className={`text-xs h-7 ${
+                        questionData?.follow_up_count === 2 ? "" : "opacity-50"
+                      }`}
                       onClick={() =>
                         onQuestionChange(questionData.id, {
                           ...questionData,
@@ -65,8 +65,8 @@ const questionCard = ({
                       Medium
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent className="bg-zinc-200">
-                    <p className="text-zinc-800">Moderate follow-up</p>
+                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
+                    <p>Moderate follow-up</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -75,9 +75,9 @@ const questionCard = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
-                      className={`text-xs h-7 hover:bg-indigo-800  ${
-                        questionData?.follow_up_count === 3 ? "bg-indigo-600" : "opacity-50"
-                      } `}
+                      className={`text-xs h-7 ${
+                        questionData?.follow_up_count === 3 ? "" : "opacity-50"
+                      }`}
                       onClick={() =>
                         onQuestionChange(questionData.id, {
                           ...questionData,
@@ -88,8 +88,8 @@ const questionCard = ({
                       High
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent className="bg-zinc-200">
-                    <p className="text-zinc-800">In-depth follow-up</p>
+                  <TooltipContent className="bg-popover text-popover-foreground border border-border-subtle">
+                    <p>In-depth follow-up</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -98,7 +98,7 @@ const questionCard = ({
           <div className="flex flex-row items-center">
             <textarea
               value={questionData?.question}
-              className="h-fit mt-3 pt-1 border-2 rounded-md w-full px-2 border-gray-400"
+              className="h-fit mt-3 pt-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg w-full px-3 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card"
               placeholder="e.g. Can you tell me about a challenging project you’ve worked on?"
               rows={3}
               onChange={(e) =>
@@ -115,8 +115,7 @@ const questionCard = ({
               }
             />
             <Trash2
-              className="cursor-pointer ml-3"
-              color="red"
+              className="cursor-pointer ml-3 text-danger hover:text-danger/80 transition-colors duration-base ease-out-expo"
               size={24}
               onClick={() => onDelete(questionData.id)}
             />

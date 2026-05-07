@@ -108,10 +108,10 @@ function InterviewCard({ name, interviewerId, id, url, readableSlug }: Props) {
         cursor: isFetching ? "default" : "pointer",
       }}
     >
-      <Card className="relative p-0 mt-4 inline-block cursor-pointer h-60 w-56 ml-1 mr-3 rounded-xl shrink-0 overflow-hidden shadow-md">
+      <Card className="relative p-0 mt-4 inline-block cursor-pointer h-60 w-56 ml-1 mr-3 rounded-xl shrink-0 overflow-hidden transition-colors duration-base ease-out-expo hover:border-border-strong">
         <CardContent className={`p-0 ${isFetching ? "opacity-60" : ""}`}>
-          <div className="w-full h-40 overflow-hidden bg-indigo-600 flex items-center text-center">
-            <CardTitle className="w-full mt-3 mx-2 text-white text-lg">
+          <div className="w-full h-40 overflow-hidden bg-primary flex items-center text-center">
+            <CardTitle className="w-full mt-3 mx-2 text-primary-foreground text-lg">
               {name}
               {isFetching && (
                 <div className="z-100 mt-[-5px]">
@@ -120,7 +120,7 @@ function InterviewCard({ name, interviewerId, id, url, readableSlug }: Props) {
               )}
             </CardTitle>
           </div>
-          <div className="flex flex-row items-center mx-4 ">
+          <div className="flex flex-row items-center mx-4">
             <div className="w-full overflow-hidden">
               <Image
                 src={img}
@@ -130,22 +130,21 @@ function InterviewCard({ name, interviewerId, id, url, readableSlug }: Props) {
                 className="object-cover object-center"
               />
             </div>
-            <div className="text-black text-sm font-semibold mt-2 mr-2 whitespace-nowrap">
-              Responses: <span className="font-normal">{responseCount?.toString() || 0}</span>
+            <div className="text-foreground text-sm font-semibold mt-2 mr-2 whitespace-nowrap">
+              Responses:{" "}
+              <span className="font-normal text-secondary">{responseCount?.toString() || 0}</span>
             </div>
           </div>
           <div className="absolute top-2 right-2 flex gap-1">
             <Button
-              className="text-xs text-indigo-600 px-1 h-6"
+              className="text-xs px-1 h-6"
               variant={"secondary"}
               onClick={handleJumpToInterview}
             >
               <ArrowUpRight size={16} />
             </Button>
             <Button
-              className={`text-xs text-indigo-600 px-1 h-6  ${
-                copied ? "bg-indigo-300 text-white" : ""
-              }`}
+              className={`text-xs px-1 h-6 ${copied ? "bg-primary text-primary-foreground" : ""}`}
               variant={"secondary"}
               onClick={(event) => {
                 event.stopPropagation();

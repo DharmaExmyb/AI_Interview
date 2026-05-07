@@ -7,14 +7,14 @@ function LoaderWithText() {
         classNames={{
           base: "animate-spin",
           svg: "w-36 h-36 ",
-          indicator: "stroke-indigo-600",
-          track: "stroke-indigo-200",
+          indicator: "stroke-primary",
+          track: "stroke-primary/20",
         }}
         strokeWidth={2}
         disableAnimation={true}
       />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-center text-lg font-medium">Loading</span>
+        <span className="text-center text-lg font-medium text-foreground">Loading</span>
       </div>
     </div>
   );

@@ -101,7 +101,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
       >
         <div className="relative flex justify-center w-full">
           <ChevronLeft
-            className="absolute left-0 opacity-50 cursor-pointer hover:opacity-100 text-gray-600 mr-36"
+            className="absolute left-0 opacity-50 cursor-pointer hover:opacity-100 text-muted-foreground mr-36"
             size={30}
             onClick={() => {
               setProceed(false);
@@ -127,10 +127,10 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
         {questions.length < interviewData.question_count ? (
           <button
             type="button"
-            className="border-indigo-600 opacity-75 hover:opacity-100 w-fit rounded-full"
+            className="opacity-75 hover:opacity-100 w-fit rounded-full transition-opacity duration-base ease-out-expo"
             onClick={handleAddQuestion}
           >
-            <Plus size={45} strokeWidth={2.2} className="text-indigo-600 cursor-pointer" />
+            <Plus size={45} strokeWidth={2.2} className="text-primary cursor-pointer" />
           </button>
         ) : (
           <></>
@@ -147,7 +147,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
       </p>
       <textarea
         value={description}
-        className="h-fit mt-3 mx-2 py-2 border-2 rounded-md px-2 w-full border-gray-400"
+        className="h-fit mt-3 mx-2 py-2 border border-border bg-surface text-foreground placeholder:text-muted-foreground rounded-lg px-3 w-full focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
         placeholder="Enter your interview description."
         rows={3}
         onChange={(e) => {
@@ -165,7 +165,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
             description.trim() === "" ||
             questions.some((question) => question.question.trim() === "")
           }
-          className="bg-indigo-600 hover:bg-indigo-800 mr-5 mt-2"
+          className="mr-5 mt-2"
           onClick={() => {
             setIsClicked(true);
             onSave();

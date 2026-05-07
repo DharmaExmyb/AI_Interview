@@ -21,7 +21,12 @@ const providers = ({ children }: ThemeProviderProps) => {
   ]);
 
   return (
-    <NextThemesProvider attribute="class" defaultTheme="light">
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      forcedTheme="dark"
+      enableSystem={false}
+    >
       <QueryClientProvider client={queryClient}>
         <Provider>{children}</Provider>
       </QueryClientProvider>

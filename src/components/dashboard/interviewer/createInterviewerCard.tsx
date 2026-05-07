@@ -69,7 +69,7 @@ const createInterviewerCard = () => {
       <Plus
         size={30}
         strokeWidth={2}
-        className="cursor-pointer bg-indigo-600 rounded-full text-white"
+        className="cursor-pointer bg-primary rounded-full text-primary-foreground transition-colors duration-base ease-out-expo hover:bg-primary/90"
         onClick={() => setOpen(true)}
       />
       <Modal
@@ -86,7 +86,7 @@ const createInterviewerCard = () => {
           <div className="mt-3 p-2 flex flex-row justify-center space-x-10 items-center">
             <button
               type="button"
-              className="flex flex-col items-center justify-center overflow-hidden border-4 border-gray-500 rounded-xl h-56 w-52"
+              className="flex flex-col items-center justify-center overflow-hidden border-2 border-border rounded-xl h-56 w-52 hover:border-border-strong transition-colors duration-base ease-out-expo"
               onClick={() => setGallery(true)}
             >
               {image ? (
@@ -99,8 +99,12 @@ const createInterviewerCard = () => {
                 />
               ) : (
                 <div>
-                  <LucideImage className="mt-3 text-gray-300" size={100} strokeWidth={0.7} />
-                  <h4 className="text-xs text-center font-medium text-gray-400">
+                  <LucideImage
+                    className="mt-3 text-muted-foreground"
+                    size={100}
+                    strokeWidth={0.7}
+                  />
+                  <h4 className="text-xs text-center font-medium text-muted-foreground">
                     Choose an Avatar
                   </h4>
                 </div>
@@ -111,7 +115,7 @@ const createInterviewerCard = () => {
                 <h3 className="text-lg font-medium">Name</h3>
                 <input
                   type="text"
-                  className="border-b-2 focus:outline-none border-gray-500 px-2 py-0.5 ml-3 w-[12.5rem]"
+                  className="border-b border-border bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-base ease-out-expo px-2 py-1 ml-3 w-[12.5rem]"
                   placeholder="e.g. Empathetic Bob"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -173,7 +177,6 @@ const createInterviewerCard = () => {
           <div className="flex flex-row justify-end mr-4">
             <Button
               disabled={!(name && image) || isClicked}
-              className="bg-indigo-600  hover:bg-indigo-800"
               onClick={() => {
                 setIsClicked(true);
                 onSave();
@@ -199,7 +202,7 @@ const createInterviewerCard = () => {
                 <button
                   type="button"
                   key={item.id}
-                  className="flex flex-col items-center justify-center border-2 border-gray-500 rounded-xl overflow-hidden m-2 cursor-pointer"
+                  className="flex flex-col items-center justify-center border-2 border-border rounded-xl overflow-hidden m-2 cursor-pointer transition-all duration-base ease-out-expo hover:border-primary hover:scale-105"
                   onClick={() => {
                     setImage(item.img);
                     setGallery(false);
