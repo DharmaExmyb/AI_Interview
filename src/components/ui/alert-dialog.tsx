@@ -18,12 +18,12 @@ const AlertDialogOverlay = React.forwardRef<
 >(({ className, style, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     style={{
       background:
-        "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(94, 106, 210, 0.14), transparent 60%), rgba(8, 9, 10, 0.78)",
+        "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(94, 106, 210, 0.10), transparent 60%), rgba(8, 9, 10, 0.45)",
       ...style,
     }}
     {...props}

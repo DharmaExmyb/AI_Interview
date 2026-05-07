@@ -40,6 +40,7 @@ const interviewerCard = ({ interviewer }: Props) => {
         onClose={() => {
           setOpen(false);
         }}
+        className="w-[40rem]"
       >
         <InterviewerDetailsModal interviewer={interviewer} />
       </Modal>

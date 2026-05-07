@@ -55,7 +55,7 @@ function CreateInterviewModal({ open, setOpen }: Props) {
   return (
     <>
       {loading ? (
-        <div className="w-[38rem] h-[35.3rem]">
+        <div className="h-[35.3rem] flex items-center justify-center">
           <LoaderWithLogo />
         </div>
       ) : !proceed ? (

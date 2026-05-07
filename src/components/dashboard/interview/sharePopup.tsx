@@ -75,126 +75,124 @@ function SharePopup({ open, onClose, shareContent }: SharePopupProps) {
     "w-full px-3 py-2 border border-border bg-surface text-foreground rounded-lg font-mono text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-popover transition-shadow duration-base ease-out-expo";
 
   return (
-    <Modal open={open} closeOnOutsideClick={false} onClose={onClose}>
-      <div className="w-[32rem] flex flex-col">
-        <ModalHeader
-          eyebrow="Distribution"
-          title="Share interview"
-          subtitle="Copy a candidate-facing link or embed it in your careers page."
-        />
-        <ModalBody>
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="bg-surface-elevated border border-border-subtle p-1 rounded-lg">
-              <TabsTrigger
-                value="copy"
-                className="data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-md px-3 py-1.5 text-xs font-medium gap-2"
-              >
-                <Link2 size={13} />
-                Public URL
-              </TabsTrigger>
-              <TabsTrigger
-                value="embed"
-                className="data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-md px-3 py-1.5 text-xs font-medium gap-2"
-              >
-                <Code2 size={13} />
-                Embed
-              </TabsTrigger>
-            </TabsList>
+    <Modal open={open} closeOnOutsideClick={false} onClose={onClose} className="w-[32rem]">
+      <ModalHeader
+        eyebrow="Distribution"
+        title="Share interview"
+        subtitle="Copy a candidate-facing link or embed it in your careers page."
+      />
+      <ModalBody>
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="bg-surface-elevated border border-border-subtle p-1 rounded-lg">
+            <TabsTrigger
+              value="copy"
+              className="data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-md px-3 py-1.5 text-xs font-medium gap-2"
+            >
+              <Link2 size={13} />
+              Public URL
+            </TabsTrigger>
+            <TabsTrigger
+              value="embed"
+              className="data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-md px-3 py-1.5 text-xs font-medium gap-2"
+            >
+              <Code2 size={13} />
+              Embed
+            </TabsTrigger>
+          </TabsList>
 
-            <TabsContent value="copy" className="w-full mt-5 space-y-3">
-              <div className="flex items-center justify-between">
+          <TabsContent value="copy" className="w-full mt-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Candidate Link
+              </span>
+              <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
+                read-only · UTF-8
+              </span>
+            </div>
+            <input type="text" value={url} className={inputCls} readOnly />
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground leading-snug">
+              <span className="w-1 h-1 rounded-full bg-success animate-live-pulse" />
+              Active · respondents can join immediately
+            </div>
+          </TabsContent>
+
+          <TabsContent value="embed" className="w-full mt-5 space-y-4">
+            <div>
+              <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                  Candidate Link
+                  iFrame Snippet
                 </span>
                 <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
-                  read-only · UTF-8
+                  text/html
                 </span>
               </div>
-              <input type="text" value={url} className={inputCls} readOnly />
-              <div className="flex items-center gap-2 text-[11px] text-muted-foreground leading-snug">
-                <span className="w-1 h-1 rounded-full bg-success animate-live-pulse" />
-                Active · respondents can join immediately
+              <input type="text" value={embedCode} className={inputCls} readOnly />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="width"
+                  className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
+                >
+                  Width <span className="font-mono normal-case tracking-normal">(px)</span>
+                </label>
+                <input
+                  id="width"
+                  type="number"
+                  min="1050"
+                  placeholder="1350"
+                  value={embedWidth}
+                  className={numberInputCls}
+                  onChange={(e) => setEmbedWidth(Number(e.target.value))}
+                  onBlur={(e) => {
+                    const value = Math.max(1050, Number(e.target.value));
+                    setEmbedWidth(value);
+                  }}
+                />
               </div>
-            </TabsContent>
-
-            <TabsContent value="embed" className="w-full mt-5 space-y-4">
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                    iFrame Snippet
-                  </span>
-                  <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
-                    text/html
-                  </span>
-                </div>
-                <input type="text" value={embedCode} className={inputCls} readOnly />
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="height"
+                  className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
+                >
+                  Height <span className="font-mono normal-case tracking-normal">(px)</span>
+                </label>
+                <input
+                  id="height"
+                  type="number"
+                  min="700"
+                  placeholder="735"
+                  value={embedHeight}
+                  className={numberInputCls}
+                  onChange={(e) => setEmbedHeight(Number(e.target.value))}
+                  onBlur={(e) => {
+                    const value = Math.max(700, Number(e.target.value));
+                    setEmbedHeight(value);
+                  }}
+                />
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="width"
-                    className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
-                  >
-                    Width <span className="font-mono normal-case tracking-normal">(px)</span>
-                  </label>
-                  <input
-                    id="width"
-                    type="number"
-                    min="1050"
-                    placeholder="1350"
-                    value={embedWidth}
-                    className={numberInputCls}
-                    onChange={(e) => setEmbedWidth(Number(e.target.value))}
-                    onBlur={(e) => {
-                      const value = Math.max(1050, Number(e.target.value));
-                      setEmbedWidth(value);
-                    }}
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="height"
-                    className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
-                  >
-                    Height <span className="font-mono normal-case tracking-normal">(px)</span>
-                  </label>
-                  <input
-                    id="height"
-                    type="number"
-                    min="700"
-                    placeholder="735"
-                    value={embedHeight}
-                    className={numberInputCls}
-                    onChange={(e) => setEmbedHeight(Number(e.target.value))}
-                    onBlur={(e) => {
-                      const value = Math.max(700, Number(e.target.value));
-                      setEmbedHeight(value);
-                    }}
-                  />
-                </div>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </ModalBody>
-        <ModalFooter
-          meta={activeTab === "copy" ? "Method · clipboard" : "Method · iframe · clipboard"}
-        >
-          <Button variant="ghost" size="sm" onClick={onClose}>
-            Close
+            </div>
+          </TabsContent>
+        </Tabs>
+      </ModalBody>
+      <ModalFooter
+        meta={activeTab === "copy" ? "Method · clipboard" : "Method · iframe · clipboard"}
+      >
+        <Button variant="ghost" size="sm" onClick={onClose}>
+          Close
+        </Button>
+        {activeTab === "copy" ? (
+          <Button size="sm" className="flex items-center gap-2" onClick={copyLinkToClipboard}>
+            {copiedLink ? <Check size={14} /> : <Copy size={14} />}
+            {copiedLink ? "Copied" : "Copy URL"}
           </Button>
-          {activeTab === "copy" ? (
-            <Button size="sm" className="flex items-center gap-2" onClick={copyLinkToClipboard}>
-              {copiedLink ? <Check size={14} /> : <Copy size={14} />}
-              {copiedLink ? "Copied" : "Copy URL"}
-            </Button>
-          ) : (
-            <Button size="sm" className="flex items-center gap-2" onClick={copyEmbedToClipboard}>
-              {copiedEmbed ? <Check size={14} /> : <Copy size={14} />}
-              {copiedEmbed ? "Copied" : "Copy snippet"}
-            </Button>
-          )}
-        </ModalFooter>
-      </div>
+        ) : (
+          <Button size="sm" className="flex items-center gap-2" onClick={copyEmbedToClipboard}>
+            {copiedEmbed ? <Check size={14} /> : <Copy size={14} />}
+            {copiedEmbed ? "Copied" : "Copy snippet"}
+          </Button>
+        )}
+      </ModalFooter>
     </Modal>
   );
 }

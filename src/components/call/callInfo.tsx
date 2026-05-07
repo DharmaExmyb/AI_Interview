@@ -289,30 +289,31 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
             </div>
             {/* <div>{call.}</div> */}
           </div>
-          <div className="bg-card border border-border-subtle rounded-2xl min-h-[120px] p-5 px-6 my-3">
+          <div className="bg-card border border-border-subtle rounded-2xl p-5 px-6 my-3">
             <p className="font-semibold my-2">General Summary</p>
 
-            <div className="grid grid-cols-3 gap-4 my-2 mt-4 ">
+            <div className="flex flex-col gap-3 mt-4">
               {analytics?.overallScore !== undefined && (
-                <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
-                  <div className="flex flex-row gap-2 align-middle">
+                <div className="flex items-center gap-5 p-4 px-5 rounded-2xl bg-surface-elevated border border-border-subtle">
+                  <div className="shrink-0">
                     <CircularProgress
                       classNames={{
-                        svg: "w-28 h-28 drop-shadow-md",
+                        svg: "w-20 h-20",
                         indicator: "stroke-primary",
                         track: "stroke-primary/10",
-                        value: "text-3xl font-semibold text-primary tabular-nums",
+                        value: "text-xl font-semibold text-primary tabular-nums",
                       }}
                       value={analytics?.overallScore}
                       strokeWidth={4}
                       showValueLabel={true}
                       formatOptions={{ signDisplay: "never" }}
                     />
-                    <p className="font-medium my-auto text-xl">Overall Hiring Score</p>
                   </div>
-                  <div className="">
-                    <div className="font-medium ">
-                      <span className="font-normal">Feedback: </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground mb-1">
+                      Overall Hiring Score
+                    </div>
+                    <div className="text-sm text-foreground leading-snug">
                       {analytics?.overallFeedback === undefined ? (
                         <Skeleton className="w-[200px] h-[20px]" />
                       ) : (
@@ -323,14 +324,14 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                 </div>
               )}
               {analytics?.communication && (
-                <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
-                  <div className="flex flex-row gap-2 align-middle">
+                <div className="flex items-center gap-5 p-4 px-5 rounded-2xl bg-surface-elevated border border-border-subtle">
+                  <div className="shrink-0">
                     <CircularProgress
                       classNames={{
-                        svg: "w-28 h-28 drop-shadow-md",
+                        svg: "w-20 h-20",
                         indicator: "stroke-primary",
                         track: "stroke-primary/10",
-                        value: "text-3xl font-semibold text-primary tabular-nums",
+                        value: "text-base font-semibold text-primary tabular-nums",
                       }}
                       value={analytics?.communication.score}
                       maxValue={10}
@@ -338,18 +339,19 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                       strokeWidth={4}
                       showValueLabel={true}
                       valueLabel={
-                        <div className="flex items-baseline">
+                        <div className="flex items-baseline tabular-nums">
                           {analytics?.communication.score ?? 0}
-                          <span className="text-xl ml-0.5">/10</span>
+                          <span className="text-[10px] ml-0.5 text-muted-foreground">/10</span>
                         </div>
                       }
                       formatOptions={{ signDisplay: "never" }}
                     />
-                    <p className="font-medium my-auto text-xl">Communication</p>
                   </div>
-                  <div className="">
-                    <div className="font-medium ">
-                      <span className="font-normal">Feedback: </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground mb-1">
+                      Communication
+                    </div>
+                    <div className="text-sm text-foreground leading-snug">
                       {analytics?.communication.feedback === undefined ? (
                         <Skeleton className="w-[200px] h-[20px]" />
                       ) : (
@@ -359,42 +361,48 @@ function CallInfo({ call_id, onDeleteResponse, onCandidateStatusChange }: CallPr
                   </div>
                 </div>
               )}
-              <div className="flex flex-col gap-3 text-sm p-5 rounded-2xl bg-surface-elevated border border-border-subtle">
-                <div className="flex flex-row gap-2 align-middle">
-                  <p className="my-auto">User Sentiment: </p>
-                  <p className="font-medium my-auto">
-                    {call?.call_analysis?.user_sentiment === undefined ? (
-                      <Skeleton className="w-[200px] h-[20px]" />
-                    ) : (
-                      call?.call_analysis?.user_sentiment
-                    )}
-                  </p>
-
+              <div className="flex items-start gap-5 p-4 px-5 rounded-2xl bg-surface-elevated border border-border-subtle">
+                <div className="shrink-0 w-20 flex flex-col items-center gap-1.5 pt-1">
                   <div
-                    className={`${
+                    className={`text-3xl ${
                       call?.call_analysis?.user_sentiment === "Neutral"
                         ? "text-warning"
                         : call?.call_analysis?.user_sentiment === "Negative"
                           ? "text-danger"
                           : call?.call_analysis?.user_sentiment === "Positive"
                             ? "text-success"
-                            : "text-transparent"
-                    } text-xl`}
+                            : "text-muted-foreground"
+                    } leading-none`}
                   >
                     ●
                   </div>
-                </div>
-                <div className="">
-                  <div className="font-medium  ">
-                    <span className="font-normal">Call Summary: </span>
-                    {call?.call_analysis?.call_summary === undefined ? (
-                      <Skeleton className="w-[200px] h-[20px]" />
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                    {call?.call_analysis?.user_sentiment === undefined ? (
+                      <Skeleton className="w-[40px] h-[10px]" />
                     ) : (
-                      call?.call_analysis?.call_summary
+                      call?.call_analysis?.user_sentiment
                     )}
-                  </div>
+                  </span>
                 </div>
-                <p className="font-medium ">{call?.call_analysis?.call_completion_rating_reason}</p>
+                <div className="flex-1 min-w-0 flex flex-col gap-2">
+                  <div>
+                    <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground mb-1">
+                      Sentiment & Call Summary
+                    </div>
+                    <div className="text-sm text-foreground leading-snug">
+                      {call?.call_analysis?.call_summary === undefined ? (
+                        <Skeleton className="w-[200px] h-[20px]" />
+                      ) : (
+                        call?.call_analysis?.call_summary
+                      )}
+                    </div>
+                  </div>
+                  {call?.call_analysis?.call_completion_rating_reason && (
+                    <div className="text-xs text-secondary leading-snug pt-2 border-t border-border-subtle">
+                      {call.call_analysis.call_completion_rating_reason}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

@@ -100,7 +100,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
     !questions.some((q) => q.question.trim() === "");
 
   return (
-    <div className="w-[40rem]">
+    <>
       <ModalHeader
         eyebrow="Interview Setup"
         title="Review questions"
@@ -207,7 +207,7 @@ function QuestionsPopup({ interviewData, setProceed, setOpen }: Props) {
           Save & publish
         </Button>
       </ModalFooter>
-    </div>
+    </>
   );
 }
 

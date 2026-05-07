@@ -1,6 +1,6 @@
 "use client";
 
-import Modal from "@/components/dashboard/Modal";
+import Modal, { ModalBody, ModalHeader } from "@/components/dashboard/Modal";
 import CreateInterviewCard from "@/components/dashboard/interview/createInterviewCard";
 import InterviewCard from "@/components/dashboard/interview/interviewCard";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -24,11 +24,9 @@ function Interviews() {
   function InterviewsLoader() {
     return (
       <>
-        <div className="flex flex-row">
-          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
-          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
-          <div className="h-60 w-56 ml-1 mr-3 mt-3 flex-none animate-pulse rounded-xl bg-surface-elevated" />
-        </div>
+        <div className="h-60 w-full animate-pulse rounded-2xl bg-surface-elevated" />
+        <div className="h-60 w-full animate-pulse rounded-2xl bg-surface-elevated" />
+        <div className="h-60 w-full animate-pulse rounded-2xl bg-surface-elevated" />
       </>
     );
   }
@@ -90,9 +88,9 @@ function Interviews() {
         <h3 className="text-sm tracking-tight text-muted-foreground font-medium">
           Start getting responses now!
         </h3>
-        <div className="relative flex items-center mt-1 flex-wrap">
+        <div className="relative grid grid-cols-3 gap-4 mt-5 w-full max-w-[1056px]">
           {currentPlan === "free_trial_over" ? (
-            <Card className="flex bg-surface-elevated items-center border-dashed border-border-strong border-2 transition-transform duration-medium ease-out-expo hover:scale-105 h-60 w-56 ml-1 mr-3 mt-4 rounded-xl shrink-0 overflow-hidden">
+            <Card className="flex bg-surface-elevated items-center border-dashed border-border-strong border-2 transition-transform duration-medium ease-out-expo hover:scale-105 h-60 w-full rounded-2xl overflow-hidden">
               <CardContent className="flex items-center flex-col mx-auto">
                 <div className="flex flex-col justify-center items-center w-full overflow-hidden">
                   <Plus size={90} strokeWidth={0.5} className="text-muted-foreground" />
@@ -110,38 +108,39 @@ function Interviews() {
           ) : (
             <>
               {isModalOpen && (
-                <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                  <div className="flex flex-col space-y-4">
-                    <div className="flex justify-center text-primary">
-                      <Gem />
-                    </div>
-                    <h3 className="text-xl font-semibold text-center">Upgrade to Pro</h3>
-                    <p className="text-l text-center">
-                      You have reached your limit for the free trial. Please upgrade to pro to
-                      continue using our features.
-                    </p>
-                    <div className="grid grid-cols-2 gap-2">
+                <Modal
+                  open={isModalOpen}
+                  onClose={() => setIsModalOpen(false)}
+                  className="w-[36rem]"
+                >
+                  <ModalHeader
+                    eyebrow="Plan Limit Reached"
+                    title="Upgrade to Pro"
+                    subtitle="You have reached your limit for the free trial. Please upgrade to Pro to continue using our features."
+                    pill={{ tone: "warning", label: "Trial over" }}
+                  />
+                  <ModalBody>
+                    <div className="grid grid-cols-2 gap-4">
                       <div className="flex justify-center items-center">
                         <Image
                           src={"/premium-plan-icon.png"}
                           alt="Graphic"
-                          width={299}
-                          height={300}
+                          width={240}
+                          height={240}
                         />
                       </div>
-
-                      <div className="grid grid-rows-2 gap-2">
-                        <div className="p-4 border rounded-lg">
-                          <h4 className="text-lg font-medium">Free Plan</h4>
-                          <ul className="list-disc pl-5 mt-2">
+                      <div className="grid grid-rows-2 gap-3">
+                        <div className="p-4 border border-border-subtle bg-surface-elevated rounded-xl">
+                          <h4 className="text-sm font-semibold text-foreground">Free Plan</h4>
+                          <ul className="list-disc pl-5 mt-2 text-xs text-muted-foreground space-y-1">
                             <li>10 Responses</li>
                             <li>Basic Support</li>
                             <li>Limited Features</li>
                           </ul>
                         </div>
-                        <div className="p-4 border rounded-lg">
-                          <h4 className="text-lg font-medium">Pro Plan</h4>
-                          <ul className="list-disc pl-5 mt-2">
+                        <div className="p-4 border border-primary/30 bg-accent rounded-xl">
+                          <h4 className="text-sm font-semibold text-primary">Pro Plan</h4>
+                          <ul className="list-disc pl-5 mt-2 text-xs text-foreground space-y-1">
                             <li>Flexible Pay-Per-Response</li>
                             <li>Priority Support</li>
                             <li>All Features</li>
@@ -149,11 +148,11 @@ function Interviews() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-l text-center">
-                      Contact <span className="font-semibold">founders@folo-up.co</span> to upgrade
-                      your plan.
+                    <p className="mt-5 text-sm text-center text-secondary">
+                      Contact <span className="font-mono text-foreground">founders@folo-up.co</span>{" "}
+                      to upgrade your plan.
                     </p>
-                  </div>
+                  </ModalBody>
                 </Modal>
               )}
               {interviews.map((item) => (

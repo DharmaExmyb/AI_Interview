@@ -58,7 +58,7 @@ function InterviewerDetailsModal({ interviewer }: Props) {
   };
 
   return (
-    <div className="w-[40rem]">
+    <>
       <ModalHeader
         eyebrow="AI Interviewer"
         title={interviewer.name}
@@ -139,7 +139,7 @@ function InterviewerDetailsModal({ interviewer }: Props) {
           </div>
         </div>
       </ModalBody>
-    </div>
+    </>
   );
 }
 

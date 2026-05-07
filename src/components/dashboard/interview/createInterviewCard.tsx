@@ -12,7 +12,7 @@ function CreateInterviewCard() {
   return (
     <>
       <Card
-        className="flex items-center border-dashed border-border-strong border-2 cursor-pointer transition-all duration-medium ease-out-expo hover:scale-105 hover:border-primary hover:bg-accent h-60 w-56 ml-1 mr-3 mt-4 rounded-xl shrink-0 overflow-hidden"
+        className="flex items-center border-dashed border-border-strong border-2 cursor-pointer transition-all duration-medium ease-out-expo hover:scale-[1.02] hover:border-primary hover:bg-accent h-60 w-full rounded-2xl shrink-0 overflow-hidden"
         onClick={() => {
           setOpen(true);
         }}
@@ -32,6 +32,7 @@ function CreateInterviewCard() {
         onClose={() => {
           setOpen(false);
         }}
+        className="w-[40rem]"
       >
         <CreateInterviewModal open={open} setOpen={setOpen} />
       </Modal>
