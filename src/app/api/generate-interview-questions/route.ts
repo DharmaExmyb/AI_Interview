@@ -1,7 +1,7 @@
 import { logger } from "@/lib/logger";
+import { LLM_MODEL, REASONING_PARAM, getLLMClient } from "@/lib/openai";
 import { SYSTEM_PROMPT, generateQuestionsPrompt } from "@/lib/prompts/generate-questions";
 import { NextResponse } from "next/server";
-import { OpenAI } from "openai";
 
 export const maxDuration = 60;
 
@@ -9,15 +9,11 @@ export async function POST(req: Request) {
   logger.info("generate-interview-questions request received");
   const body = await req.json();
 
-  const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-    maxRetries: 5,
-    dangerouslyAllowBrowser: true,
-  });
+  const openai = getLLMClient();
 
   try {
     const baseCompletion = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: LLM_MODEL,
       messages: [
         {
           role: "system",
@@ -29,7 +25,8 @@ export async function POST(req: Request) {
         },
       ],
       response_format: { type: "json_object" },
-    });
+      ...REASONING_PARAM,
+    } as any);
 
     const basePromptOutput = baseCompletion.choices[0] || {};
     const content = basePromptOutput.message?.content;

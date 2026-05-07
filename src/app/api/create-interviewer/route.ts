@@ -8,12 +8,16 @@ const retellClient = new Retell({
   apiKey: process.env.RETELL_API_KEY || "",
 });
 
+const RETELL_AGENT_MODEL = (process.env.RETELL_AGENT_MODEL ?? "gpt-4o") as Parameters<
+  typeof retellClient.llm.create
+>[0]["model"];
+
 export async function GET(res: NextRequest) {
   logger.info("create-interviewer request received");
 
   try {
     const newModel = await retellClient.llm.create({
-      model: "gpt-4o",
+      model: RETELL_AGENT_MODEL,
       general_prompt: RETELL_AGENT_GENERAL_PROMPT,
       general_tools: [
         {

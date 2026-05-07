@@ -9,14 +9,18 @@ interface Props {
 }
 
 function InterviewerDetailsModal({ interviewer }: Props) {
+  if (!interviewer) {
+    return null;
+  }
+
   return (
     <div className="text-center w-[40rem]">
-      <CardTitle className="text-3xl text mt-0 p-0 font-semibold ">{interviewer?.name}</CardTitle>
+      <CardTitle className="text-3xl text mt-0 p-0 font-semibold ">{interviewer.name}</CardTitle>
       <div className="mt-1 p-2 flex flex-col justify-center items-center">
         <div className="flex flex-row justify-center space-x-10 items-center">
           <div className=" flex items-center justify-center border-4 overflow-hidden border-gray-500 rounded-xl h-48 w-44">
             <Image
-              src={interviewer?.image || ""}
+              src={interviewer.image}
               alt="Picture of the interviewer"
               width={180}
               height={30}

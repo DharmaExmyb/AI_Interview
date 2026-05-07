@@ -87,13 +87,13 @@ We use OpenAI to generate questions for interviews and analyze responses. This w
 First install the packages:
 
 ```bash
-yarn
+pnpm install
 ```
 
 Run the development server:
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

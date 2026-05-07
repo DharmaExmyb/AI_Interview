@@ -1,19 +1,22 @@
 # Base on Node.js LTS image
 FROM node:23-alpine AS base
 
+# Enable pnpm via Corepack
+RUN corepack enable
+
 # Set working directory
 WORKDIR /app
 
 # Install dependencies only when needed
 FROM base AS deps
-COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 # Build the application
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN yarn build
+RUN pnpm build
 
 # Production image, copy all files and run
 FROM base AS runner
@@ -34,4 +37,4 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 EXPOSE 3000
 
 # Start the application
-CMD ["yarn", "start"]
+CMD ["pnpm", "start"]
